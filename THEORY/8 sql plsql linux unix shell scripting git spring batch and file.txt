@@ -1,0 +1,522 @@
+# 🚀 1. SQL (DEEP PRACTICAL)
+
+---
+
+## ✅ WHAT?
+
+👉 Language to interact with relational DB
+
+---
+
+## 🔥 WHY?
+
+* Fetch data
+* Insert/update
+* Optimize performance
+
+---
+
+## 📍 WHERE YOU USED?
+
+👉 In your project:
+
+* Fetch transaction data
+* Reports
+* Debugging production issues
+
+---
+
+## 🔥 HOW (INTERNAL)?
+
+```text
+Query → Parser → Optimizer → Execution Plan → DB Fetch
+```
+
+---
+
+## 🔥 IMPORTANT YOU MUST KNOW:
+
+* Joins (Inner, Left)
+* Indexing
+* Group By
+* Subqueries
+* Execution plan
+
+---
+
+## 🎯 INTERVIEW LINE
+
+> “I use SQL for data retrieval and performance tuning, especially analyzing slow queries using execution plans and improving them using indexing.”
+
+---
+
+---
+
+# 🚀 2. PL/SQL
+
+---
+
+## ✅ WHAT?
+
+👉 Procedural extension of SQL (Oracle)
+
+---
+
+---
+
+## 🔥 WHY?
+
+* Complex logic inside DB
+* Stored procedures
+
+---
+
+---
+
+## 📍 WHERE USED?
+
+👉 In BFSI:
+
+* Batch jobs
+* Transaction validation
+* Stored procedures
+
+---
+
+---
+
+## 🔥 EXAMPLE:
+
+```sql
+BEGIN
+  UPDATE account SET balance = balance - 100;
+END;
+```
+
+---
+
+---
+
+## 🎯 INTERVIEW LINE
+
+> “I’ve worked with PL/SQL for stored procedures and handling business logic at database level, especially for batch operations.”
+
+---
+
+---
+
+# 🚀 3. SOAP API
+
+---
+
+## ✅ WHAT?
+
+👉 XML-based protocol for communication
+
+---
+
+---
+
+## 🔥 WHY?
+
+* Legacy systems
+* Banking systems
+
+---
+
+---
+
+## 📍 WHERE USED?
+
+👉 External bank integrations
+
+---
+
+---
+
+## 🔥 HOW WORKS?
+
+```text
+Client → XML Request → SOAP → Server → XML Response
+```
+
+---
+
+---
+
+## 🎯 INTERVIEW LINE
+
+> “I’ve worked with SOAP APIs for integrating with legacy banking systems where XML-based communication is required.”
+
+---
+
+---
+
+# 🚀 4. XML & XSD
+
+---
+
+## ✅ XML WHAT?
+
+👉 Data format
+
+---
+
+## ✅ XSD WHAT?
+
+👉 Schema to validate XML
+
+---
+
+---
+
+## 🔥 WHY?
+
+* Data exchange
+* Validation
+
+---
+
+---
+
+## 📍 WHERE USED?
+
+👉 SOAP APIs
+👉 File processing
+
+---
+
+---
+
+## 🎯 INTERVIEW LINE
+
+> “XML is used for structured data exchange, and XSD is used to validate XML format before processing.”
+
+---
+
+---
+
+# 🚀 5. LINUX / UNIX
+
+---
+
+## ✅ WHAT?
+
+👉 Operating system
+
+---
+
+---
+
+## 🔥 WHY?
+
+* Production servers run on Linux
+
+---
+
+---
+
+## 📍 WHERE USED?
+
+👉 Checking logs
+👉 Running apps
+
+---
+
+---
+
+## 🔥 COMMANDS YOU MUST KNOW:
+
+```bash
+ls
+cd
+grep
+tail -f logs.txt
+```
+
+---
+
+---
+
+## 🎯 INTERVIEW LINE
+
+> “I use Linux to monitor logs, debug issues, and verify application behavior in production.”
+
+---
+
+---
+
+# 🚀 6. SHELL SCRIPTING
+
+---
+
+## ✅ WHAT?
+
+👉 Automating tasks using scripts
+
+---
+
+---
+
+## 🔥 WHY?
+
+* Batch jobs
+* File handling
+
+---
+
+---
+
+## 📍 WHERE USED?
+
+👉 File processing
+👉 Cron jobs
+
+---
+
+---
+
+## 🔥 EXAMPLE:
+
+```bash
+#!/bin/bash
+echo "Processing file"
+```
+
+---
+
+---
+
+## 🎯 INTERVIEW LINE
+
+> “I’ve used shell scripts to automate file processing tasks and scheduled jobs.”
+
+---
+
+---
+
+# 🚀 7. GIT
+
+---
+
+## ✅ WHAT?
+
+👉 Version control system
+
+---
+
+---
+
+## 🔥 WHY?
+
+* Track code changes
+* Collaboration
+
+---
+
+---
+
+## 📍 WHERE USED?
+
+👉 Daily development
+
+---
+
+---
+
+## 🔥 COMMANDS:
+
+```bash
+git clone
+git pull
+git push
+git commit
+```
+
+---
+
+---
+
+## 🎯 INTERVIEW LINE
+
+> “I use Git for version control, creating branches, raising pull requests, and collaborating with team.”
+
+---
+
+---
+
+# 🚀 8. SPRING BATCH (VERY IMPORTANT 🔥)
+
+---
+
+## ✅ WHAT?
+
+👉 Framework for batch processing
+
+---
+
+---
+
+## 🔥 WHY?
+
+* Large data processing
+* File handling
+
+---
+
+---
+
+## 📍 WHERE USED?
+
+👉 Financial batch jobs
+👉 File processing
+
+---
+
+---
+
+## 🔥 FLOW:
+
+```text
+Job → Step → Reader → Processor → Writer
+```
+
+---
+
+---
+
+## 🔥 COMPONENTS:
+
+---
+
+### 🔹 ItemReader
+
+👉 Read data
+
+---
+
+### 🔹 ItemProcessor
+
+👉 Process data
+
+---
+
+### 🔹 ItemWriter
+
+👉 Save data
+
+---
+
+---
+
+## 🎯 INTERVIEW LINE
+
+> “I’ve used Spring Batch for processing large datasets and handling file-based operations using reader, processor, and writer components.”
+
+---
+
+---
+
+# 🚀 9. FILE CREATION / SPLIT / MERGE (VERY IMPORTANT FOR BFSI 🔥)
+
+---
+
+## 🔥 WHAT?
+
+👉 Handling large files
+
+---
+
+---
+
+## 🔥 WHY?
+
+* Large transaction files
+* External systems
+
+---
+
+---
+
+## 📍 WHERE USED?
+
+👉 Banking file processing
+
+---
+
+---
+
+## 🔥 OPERATIONS:
+
+---
+
+### 🔹 CREATE FILE
+
+👉 Generate output file
+
+---
+
+### 🔹 SPLIT FILE
+
+👉 Large file → smaller chunks
+
+---
+
+---
+
+### 🔹 MERGE FILE
+
+👉 Combine files
+
+---
+
+---
+
+## 🔥 FLOW:
+
+```text
+Input File → Split → Process → Merge → Output
+```
+
+---
+
+---
+
+## 🎯 INTERVIEW LINE
+
+> “I’ve worked on file processing where large files are split for parallel processing and later merged after processing.”
+
+---
+
+---
+
+# 🧠 FINAL CONSOLIDATED ANSWER (VERY POWERFUL)
+
+---
+
+👉 If interviewer asks:
+
+**“Explain your tech stack usage”**
+
+---
+
+> “In my project, I use Java and Spring Boot for backend development, JPA and SQL for database interaction and performance optimization, and Kafka for asynchronous communication.
+>
+> I’ve also worked with Spring Batch for processing large datasets and handling file-based operations, including splitting and merging files.
+>
+> For integration with external systems, I’ve worked with SOAP APIs using XML and XSD for structured data exchange.
+>
+> In production, I use Linux for monitoring logs and debugging issues, and Git for version control and collaboration.”
+
+---
+
+---
+
+# 🚀 NOW YOU ARE FULLY COVERED 🔥
+
+---
+
+You now have:
+
+```text
+ZERO → ADVANCED → REAL PROJECT → INTERVIEW READY

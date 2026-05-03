@@ -1,0 +1,397 @@
+> 🚀 **LEVEL 6: REAL BACKEND CODING (API + BUSINESS LOGIC)**
+
+This is exactly what interviewers expect from a **4-year Java backend developer**.
+
+---
+
+# 🎯 WHAT YOU WILL LEARN
+
+```text
+Write real APIs
+Business logic handling
+Validation
+Exception handling
+Transaction safety
+Production-level thinking
+```
+
+---
+
+# 🟢 QUESTION 1: CREATE REST API (VERY BASIC BUT MUST)
+
+---
+
+## ❓ Problem:
+
+Create API to get all employees
+
+---
+
+## ✅ SOLUTION
+
+```java
+@RestController
+@RequestMapping("/employees")
+public class EmployeeController {
+
+    @Autowired
+    private EmployeeService service;
+
+    @GetMapping
+    public List<Employee> getAllEmployees() {
+        return service.getAll();
+    }
+}
+```
+
+---
+
+## 💡 INTERVIEW EXPECTATION
+
+👉 Proper layering
+👉 Clean code
+
+---
+
+---
+
+# 🟢 QUESTION 2: SAVE DATA WITH VALIDATION
+
+---
+
+## ❓ Problem:
+
+Create employee with validation
+
+---
+
+## ✅ SOLUTION
+
+```java
+@PostMapping
+public ResponseEntity<Employee> create(@RequestBody @Valid Employee emp) {
+    return ResponseEntity.ok(service.save(emp));
+}
+```
+
+---
+
+---
+
+## 🔥 ENTITY
+
+```java
+@Entity
+public class Employee {
+
+    @NotNull
+    private String name;
+
+    @Min(1000)
+    private int salary;
+}
+```
+
+---
+
+---
+
+# 🟢 QUESTION 3: EXCEPTION HANDLING (VERY IMPORTANT 🔥)
+
+---
+
+## ❓ Problem:
+
+Handle errors globally
+
+---
+
+## ✅ SOLUTION
+
+```java
+@ControllerAdvice
+public class GlobalExceptionHandler {
+
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<String> handle(Exception ex) {
+        return ResponseEntity.status(500).body(ex.getMessage());
+    }
+}
+```
+
+---
+
+---
+
+# 🟢 QUESTION 4: TRANSACTION (CRITICAL 🔥)
+
+---
+
+## ❓ Problem:
+
+Transfer money between accounts
+
+---
+
+## ✅ SOLUTION
+
+```java
+@Service
+public class TransactionService {
+
+    @Transactional
+    public void transfer(Account a, Account b, int amount) {
+
+        a.setBalance(a.getBalance() - amount);
+        b.setBalance(b.getBalance() + amount);
+
+        repo.save(a);
+        repo.save(b);
+    }
+}
+```
+
+---
+
+## 💡 INTERVIEW POINT
+
+👉 If error → rollback
+
+---
+
+---
+
+# 🟢 QUESTION 5: AVOID DUPLICATE TRANSACTION (REAL SCENARIO 🔥)
+
+---
+
+## ❓ Problem:
+
+Same request coming twice
+
+---
+
+## ✅ SOLUTION
+
+👉 Approach:
+
+* Unique transaction ID
+* DB constraint
+* Idempotency
+
+---
+
+```java
+if(repo.existsByTxnId(txnId)) {
+    return "Already processed";
+}
+```
+
+---
+
+---
+
+# 🟢 QUESTION 6: PAGINATION (VERY IMPORTANT)
+
+---
+
+## ❓ Problem:
+
+Fetch large data efficiently
+
+---
+
+## ✅ SOLUTION
+
+```java
+Page<Employee> page =
+    repo.findAll(PageRequest.of(0, 10));
+```
+
+---
+
+---
+
+# 🟢 QUESTION 7: FILTER API (REAL BACKEND)
+
+---
+
+## ❓ Problem:
+
+Get employees with salary > 3000
+
+---
+
+## ✅ SOLUTION
+
+```java
+@GetMapping("/filter")
+public List<Employee> filter() {
+    return repo.findBySalaryGreaterThan(3000);
+}
+```
+
+---
+
+---
+
+# 🟢 QUESTION 8: KAFKA PRODUCER (REAL USE)
+
+---
+
+## ❓ Problem:
+
+Send event after transaction
+
+---
+
+## ✅ SOLUTION
+
+```java
+kafkaTemplate.send("txn-topic", transaction);
+```
+
+---
+
+---
+
+# 🟢 QUESTION 9: SECURITY CHECK
+
+---
+
+## ❓ Problem:
+
+Secure API
+
+---
+
+## ✅ SOLUTION
+
+```java
+@PreAuthorize("hasRole('ADMIN')")
+@GetMapping("/admin")
+public String admin() {
+    return "secure";
+}
+```
+
+---
+
+---
+
+# 🟢 QUESTION 10: FILE PROCESSING (BFSI IMPORTANT 🔥)
+
+---
+
+## ❓ Problem:
+
+Process uploaded file
+
+---
+
+## ✅ APPROACH
+
+```text
+Upload file
+ ↓
+Read line by line
+ ↓
+Process data
+ ↓
+Store in DB
+```
+
+---
+
+---
+
+# 🧠 COMPLETE FLOW (VERY IMPORTANT)
+
+---
+
+```text
+Client Request
+ ↓
+Controller
+ ↓
+Service (business logic)
+ ↓
+Repository (DB)
+ ↓
+Response
+```
+
+---
+
+---
+
+# 🚀 REAL INTERVIEW SCENARIO (VERY IMPORTANT 🔥🔥🔥)
+
+---
+
+## ❓ Problem:
+
+👉 Design API for transaction system
+
+---
+
+## ✅ EXPECTED ANSWER
+
+---
+
+👉 Steps:
+
+1. Validate request
+2. Check balance
+3. Deduct amount
+4. Save transaction
+5. Publish Kafka event
+6. Return response
+
+---
+
+---
+
+## 💡 WHAT INTERVIEWER CHECKS
+
+---
+
+* Thinking
+* Structure
+* Edge cases
+* Clean code
+
+---
+
+---
+
+# 🚀 FINAL INTERVIEW ANSWER
+
+---
+
+👉 If asked:
+
+**“Write API for transaction”**
+
+---
+
+> “First I validate input, then check account balance, perform debit/credit inside a transactional method, save data in DB, and publish an event using Kafka. I also ensure idempotency to avoid duplicate transactions.”
+
+---
+
+---
+
+# 🎯 FINAL RESULT
+
+---
+
+You are now trained in:
+
+```text
+Java coding
+Collections
+Streams
+Multithreading
+SQL
+Backend APIs
+Real system logic

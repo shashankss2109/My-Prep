@@ -1,0 +1,458 @@
+# 🚀 LAYER 2: MAIN CLASS
+
+`EmployeeManagementApplication.java`
+
+This is the **entry point of your entire application**.
+
+---
+
+## 📄 Typical Code
+
+```java
+@SpringBootApplication
+public class EmployeeManagementApplication {
+
+    public static void main(String[] args) {
+        SpringApplication.run(EmployeeManagementApplication.class, args);
+    }
+
+}
+```
+
+---
+
+# 🔍 LINE-BY-LINE + WORD-BY-WORD EXPLANATION
+
+---
+
+## 🔹 1. `public class EmployeeManagementApplication`
+
+### Keywords:
+
+### 🔸 `public`
+
+* Access modifier
+* Accessible from anywhere
+
+### 🔸 `class`
+
+* Blueprint for objects
+
+### 🔸 `EmployeeManagementApplication`
+
+* Naming convention:
+
+  * Usually same as project
+  * Main class name
+
+---
+
+### 🧠 Interview Line:
+
+> "This is the bootstrap class that starts the Spring Boot application."
+
+---
+
+# 🔥 MOST IMPORTANT PART
+
+## 🔹 2. `@SpringBootApplication`
+
+This is **THE MOST IMPORTANT ANNOTATION** in Spring Boot.
+
+---
+
+## 🔍 What is an Annotation?
+
+👉 Metadata for compiler/runtime
+
+Example:
+
+```java
+@Override
+```
+
+---
+
+## 🔥 INTERNAL BREAKDOWN
+
+`@SpringBootApplication` is a **combination of 3 annotations**:
+
+```java
+@Configuration
+@EnableAutoConfiguration
+@ComponentScan
+```
+
+---
+
+# 🧠 Let’s go DEEP into each:
+
+---
+
+## 🔹 A. `@Configuration`
+
+### Meaning:
+
+* Marks this class as a **configuration class**
+
+---
+
+### 🔥 INTERNAL WORKING
+
+Equivalent to:
+
+```java
+@Configuration
+public class AppConfig {
+
+    @Bean
+    public MyService service() {
+        return new MyService();
+    }
+}
+```
+
+---
+
+### 🔍 Keyword: `@Bean`
+
+* Tells Spring:
+  👉 “Create this object and manage it”
+
+---
+
+### 🧠 Interview Line:
+
+> "@Configuration allows defining beans manually using Java instead of XML."
+
+---
+
+---
+
+## 🔹 B. `@EnableAutoConfiguration` (MAGIC 🔥)
+
+### Meaning:
+
+👉 Spring Boot automatically configures everything
+
+---
+
+### 🔥 INTERNAL WORKING (VERY IMPORTANT)
+
+Spring Boot checks:
+
+1. **Classpath**
+2. **Dependencies in `pom.xml`**
+
+Then auto-configures:
+
+---
+
+### Example:
+
+If it sees:
+
+```xml
+spring-boot-starter-web
+```
+
+👉 It auto-configures:
+
+* DispatcherServlet
+* Tomcat
+* MVC config
+
+---
+
+### ⚙️ HOW internally?
+
+Uses:
+👉 `spring.factories` (Spring Boot <3)
+👉 `AutoConfiguration.imports` (Spring Boot 3+)
+
+---
+
+### 🧠 Real Flow:
+
+```text
+Start App
+ → Read dependencies
+ → Match conditions
+ → Load auto-config classes
+ → Create beans
+```
+
+---
+
+### 🧠 Interview Answer:
+
+> "EnableAutoConfiguration configures beans automatically based on classpath dependencies using conditional annotations."
+
+---
+
+---
+
+## 🔹 C. `@ComponentScan`
+
+### Meaning:
+
+👉 Scan all packages and find components
+
+---
+
+### 🔥 WHAT IT SCANS
+
+* `@Controller`
+* `@Service`
+* `@Repository`
+* `@Component`
+
+---
+
+### 🔥 INTERNAL WORKING
+
+Spring scans from:
+👉 Current package + sub-packages
+
+---
+
+### ⚠️ VERY IMPORTANT RULE
+
+If your main class is in:
+
+```id="3u3w48"
+com.example
+```
+
+Then it scans:
+
+```id="ngwjdl"
+com.example.*
+```
+
+---
+
+### 🧠 Interview Answer:
+
+> "ComponentScan automatically detects and registers beans from annotated classes in the package hierarchy."
+
+---
+
+---
+
+# 🔥 WHAT HAPPENS WHEN APP STARTS (FULL INTERNAL FLOW)
+
+---
+
+## 🔹 3. `main()` method
+
+```java
+public static void main(String[] args)
+```
+
+---
+
+### 🔍 Keywords:
+
+#### `public`
+
+Accessible everywhere
+
+#### `static`
+
+* No object needed
+* JVM calls it directly
+
+#### `void`
+
+No return value
+
+#### `main`
+
+Entry point of JVM
+
+#### `String[] args`
+
+Command line arguments
+
+---
+
+### 🧠 Interview Line:
+
+> "main method is JVM entry point which bootstraps Spring application."
+
+---
+
+---
+
+## 🔹 4. `SpringApplication.run()`
+
+```java
+SpringApplication.run(EmployeeManagementApplication.class, args);
+```
+
+---
+
+# 🔥 THIS LINE DOES EVERYTHING
+
+---
+
+## 🔍 Step-by-step INTERNAL WORKING
+
+---
+
+### 🧩 STEP 1: Create SpringApplication Object
+
+```java
+new SpringApplication(...)
+```
+
+---
+
+### 🧩 STEP 2: Detect Application Type
+
+* Servlet (Web app)
+* Reactive
+* Non-web
+
+---
+
+### 🧩 STEP 3: Create Application Context
+
+👉 Types:
+
+* `AnnotationConfigApplicationContext`
+* `ServletWebServerApplicationContext`
+
+---
+
+### 🧩 STEP 4: Start Component Scanning
+
+* Finds all beans
+* Registers them
+
+---
+
+### 🧩 STEP 5: Auto Configuration
+
+* Applies configs based on dependencies
+
+---
+
+### 🧩 STEP 6: Start Embedded Server
+
+👉 Usually:
+
+* Tomcat
+
+---
+
+### 🧩 STEP 7: Application Ready
+
+---
+
+# 🔥 VISUAL FLOW
+
+```id="g1x38g"
+main()
+  ↓
+SpringApplication.run()
+  ↓
+Create Context
+  ↓
+Scan Components
+  ↓
+Auto Configure
+  ↓
+Start Tomcat
+  ↓
+READY 🚀
+```
+
+---
+
+# 🧠 DEEP CONCEPT: IOC CONTAINER
+
+---
+
+## 🔹 What is IoC?
+
+👉 Inversion of Control
+
+Instead of:
+
+```java
+UserService service = new UserService();
+```
+
+Spring does:
+
+```java
+@Autowired
+UserService service;
+```
+
+---
+
+## 🔥 INTERNAL CONTAINER
+
+👉 Spring Container manages:
+
+* Object creation
+* Lifecycle
+* Dependencies
+
+---
+
+### Types:
+
+* BeanFactory (basic)
+* ApplicationContext (advanced)
+
+---
+
+### 🧠 Interview Answer:
+
+> "IoC container manages bean lifecycle and dependency injection."
+
+---
+
+# 🔥 BONUS: BEAN LIFECYCLE
+
+1. Bean Created
+2. Dependencies Injected
+3. Initialized
+4. Ready to use
+5. Destroyed
+
+---
+
+# 🎯 INTERVIEW QUESTIONS FROM THIS FILE
+
+---
+
+### Q1: What does `@SpringBootApplication` do?
+
+👉 Combo of:
+
+* Configuration
+* AutoConfig
+* ComponentScan
+
+---
+
+### Q2: What is auto-configuration?
+
+👉 Automatic bean creation based on dependencies
+
+---
+
+### Q3: What is component scanning?
+
+👉 Detecting annotated classes and registering them as beans
+
+---
+
+### Q4: What does `SpringApplication.run()` do?
+
+👉 Starts application, creates context, runs server

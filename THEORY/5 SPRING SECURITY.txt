@@ -1,0 +1,365 @@
+> 🚀 **SPRING SECURITY + JWT (DEEP INTERNALS + REAL PROJECT USAGE)**
+
+This is asked in almost every backend interview.
+
+---
+
+# 🧠 1. WHAT IS SPRING SECURITY?
+
+---
+
+## ✅ WHAT?
+
+👉 Framework for **authentication + authorization**
+
+---
+
+## 🔥 SIMPLE:
+
+👉 Controls:
+
+* Who can access system
+* What they can access
+
+---
+
+---
+
+# 🧠 2. AUTHENTICATION vs AUTHORIZATION (VERY IMPORTANT)
+
+---
+
+## 🔹 AUTHENTICATION
+
+👉 “Who are you?”
+
+* Username/password
+* Token
+
+---
+
+---
+
+## 🔹 AUTHORIZATION
+
+👉 “What can you access?”
+
+* Roles
+* Permissions
+
+---
+
+---
+
+## 📍 IN YOUR PROJECT:
+
+👉 Authentication → login
+👉 Authorization → role-based access
+
+---
+
+---
+
+# 🧠 3. SPRING SECURITY FLOW (VERY IMPORTANT 🔥)
+
+---
+
+```text id="1fq4p6"
+Request
+ ↓
+Security Filter Chain
+ ↓
+Authentication Filter
+ ↓
+UserDetailsService
+ ↓
+Authentication Manager
+ ↓
+Controller
+```
+
+---
+
+---
+
+## 🔥 EXPLANATION:
+
+1. Request comes
+2. Filter intercepts
+3. Validate user/token
+4. If valid → proceed
+
+---
+
+---
+
+# 🧠 4. WHAT IS JWT?
+
+---
+
+## ✅ WHAT?
+
+👉 JSON Web Token (stateless authentication)
+
+---
+
+---
+
+## 🔥 STRUCTURE:
+
+```text id="ztl9hc"
+Header.Payload.Signature
+```
+
+---
+
+---
+
+## 🔹 HEADER
+
+👉 Algorithm (HS256)
+
+---
+
+## 🔹 PAYLOAD
+
+👉 User info (username, role)
+
+---
+
+## 🔹 SIGNATURE
+
+👉 Security verification
+
+---
+
+---
+
+# 🧠 5. JWT FLOW (VERY IMPORTANT 🔥)
+
+---
+
+```text id="e4d5nc"
+Login → Generate Token
+ ↓
+Client stores token
+ ↓
+Send token in header
+ ↓
+Server validates token
+```
+
+---
+
+---
+
+## 📍 HEADER:
+
+```http id="5axgqv"
+Authorization: Bearer <token>
+```
+
+---
+
+---
+
+# 🧠 6. WHY JWT?
+
+---
+
+* Stateless (no session)
+* Scalable
+* Faster
+
+---
+
+---
+
+# 🧠 7. HOW YOU USED JWT IN PROJECT
+
+---
+
+> “In our project, we used JWT for authentication. When user logs in, a token is generated and returned to the client. For every request, the client sends the token in the Authorization header, and we validate it using a filter before allowing access to APIs.”
+
+---
+
+---
+
+# 🧠 8. FILTER CHAIN (VERY IMPORTANT 🔥)
+
+---
+
+## ✅ WHAT?
+
+👉 Series of filters executed before controller
+
+---
+
+---
+
+## 🔥 CUSTOM FILTER:
+
+```java id="b9qnhe"
+public class JwtFilter extends OncePerRequestFilter {
+}
+```
+
+---
+
+---
+
+## 🔥 FLOW:
+
+```text id="0yvvxq"
+Request → JWT Filter → Validate Token → Set Authentication → Continue
+```
+
+---
+
+---
+
+# 🧠 9. USERDETAILSSERVICE
+
+---
+
+## ✅ WHAT?
+
+👉 Loads user data
+
+---
+
+---
+
+## 🔥 METHOD:
+
+```java id="eh6u94"
+loadUserByUsername()
+```
+
+---
+
+---
+
+# 🧠 10. PASSWORD ENCODING
+
+---
+
+```java id="2nw0lv"
+BCryptPasswordEncoder
+```
+
+---
+
+---
+
+## 🔥 WHY?
+
+👉 Secure password storage
+
+---
+
+---
+
+# 🧠 11. ROLE-BASED ACCESS
+
+---
+
+```java id="qxh3hc"
+@PreAuthorize("hasRole('ADMIN')")
+```
+
+---
+
+---
+
+# 🧠 12. SECURITY CONFIGURATION
+
+---
+
+```java id="f23bze"
+http
+  .authorizeRequests()
+  .anyRequest().authenticated();
+```
+
+---
+
+---
+
+# 🧠 13. COMMON PROBLEMS
+
+---
+
+## 🔥 Token expired
+
+👉 Handle using refresh token
+
+---
+
+## 🔥 Unauthorized
+
+👉 401 error
+
+---
+
+---
+
+# 🧠 14. INTERVIEW QUESTIONS
+
+---
+
+## 🔥 Q1: What is JWT?
+
+👉 Stateless authentication token
+
+---
+
+---
+
+## 🔥 Q2: Why JWT over session?
+
+👉 No server memory needed
+
+---
+
+---
+
+## 🔥 Q3: What is filter chain?
+
+👉 Request passes through filters before controller
+
+---
+
+---
+
+## 🔥 Q4: How password stored?
+
+👉 Encrypted (BCrypt)
+
+---
+
+---
+
+## 🔥 Q5: What happens when request comes?
+
+👉 Filter → validate token → allow/deny
+
+---
+
+---
+
+# 🚀 REAL INTERVIEW ANSWER
+
+---
+
+👉 If asked:
+
+**“How security works in your project?”**
+
+---
+
+> “We use Spring Security with JWT for authentication. When user logs in, we generate a token which is sent to the client. For every request, the token is passed in the Authorization header.
+>
+> We have a custom filter that intercepts requests, validates the token, and sets authentication in the security context. Based on roles, access is granted to APIs.
+>
+> This approach is stateless and scalable, which suits our microservices architecture.”

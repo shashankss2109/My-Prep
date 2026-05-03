@@ -1,0 +1,501 @@
+# 🔐 LAYER 7: SECURITY LAYER (SPRING SECURITY — AUTHENTICATION & AUTHORIZATION)
+
+---
+
+## 🧠 7.0 — WHY SECURITY LAYER EXISTS (START FROM ZERO)
+
+Your app has:
+
+* Users
+* Accounts
+* Trades
+
+👉 If there is NO security:
+
+❌ Anyone can access anything
+❌ Anyone can place trades
+❌ Data is exposed
+
+---
+
+👉 So we need:
+
+> ✅ **Security Layer = Protect application**
+
+---
+
+# 🔥 TWO CORE CONCEPTS (VERY IMPORTANT)
+
+---
+
+## 1. Authentication
+
+👉 “WHO ARE YOU?”
+
+* Login with username/password
+
+---
+
+## 2. Authorization
+
+👉 “WHAT CAN YOU ACCESS?”
+
+* Admin vs User permissions
+
+---
+
+---
+
+# 📄 FILE: `SecurityConfig.java`
+
+---
+
+## Typical Code (Spring Boot 3 style)
+
+```java id="2hxkgj"
+@Configuration
+@EnableWebSecurity
+public class SecurityConfig {
+
+    @Bean
+    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+
+        http
+            .csrf().disable()
+            .authorizeHttpRequests(auth -> auth
+                .requestMatchers("/login", "/register").permitAll()
+                .anyRequest().authenticated()
+            )
+            .formLogin();
+
+        return http.build();
+    }
+}
+```
+
+---
+
+# 🔍 WORD-BY-WORD DEEP DIVE
+
+---
+
+## ✅ `@Configuration`
+
+👉 Already covered
+→ Defines configuration class
+
+---
+
+---
+
+## ✅ `@EnableWebSecurity`
+
+---
+
+### 👉 What?
+
+Enables Spring Security
+
+---
+
+### 🔬 Internally:
+
+* Registers **security filter chain**
+* Activates security system
+
+---
+
+### 🧠 Interview line:
+
+> “@EnableWebSecurity enables Spring Security’s web security support and registers security filters.”
+
+---
+
+---
+
+# 🔥 CORE CONCEPT: FILTER CHAIN
+
+---
+
+## 🧠 What is a Filter?
+
+👉 Intercepts request BEFORE controller
+
+---
+
+## Flow:
+
+```text id="mgywe5"
+Request → Security Filters → Controller
+```
+
+---
+
+---
+
+## 🔥 VERY IMPORTANT:
+
+Spring Security works using:
+
+> ✅ **Chain of Filters**
+
+---
+
+---
+
+# 🔥 `SecurityFilterChain`
+
+---
+
+```java id="gpnr0o"
+public SecurityFilterChain filterChain(HttpSecurity http)
+```
+
+---
+
+## 👉 What?
+
+Defines:
+
+* Security rules
+* Authentication mechanism
+
+---
+
+---
+
+# 🔥 `HttpSecurity`
+
+---
+
+## 👉 What?
+
+Object used to configure:
+
+* Authorization rules
+* Login type
+* CSRF
+* Sessions
+
+---
+
+---
+
+# 🔥 `.csrf().disable()`
+
+---
+
+## 👉 What is CSRF?
+
+👉 Cross-Site Request Forgery
+
+---
+
+### Example attack:
+
+User logged in → malicious site sends request
+
+---
+
+## 👉 Why disable?
+
+* For APIs / testing
+
+---
+
+### 🧠 Interview line:
+
+> “CSRF protection is disabled in stateless APIs but should be enabled in production for web applications.”
+
+---
+
+---
+
+# 🔥 `.authorizeHttpRequests(...)`
+
+---
+
+## 👉 What?
+
+Defines **who can access what**
+
+---
+
+---
+
+## 🔬 Example:
+
+```java id="3m0cya"
+.requestMatchers("/login", "/register").permitAll()
+```
+
+---
+
+👉 Anyone can access
+
+---
+
+```java id="m0kp49"
+.anyRequest().authenticated()
+```
+
+---
+
+👉 All other requests need login
+
+---
+
+---
+
+# 🔥 `.formLogin()`
+
+---
+
+## 👉 What?
+
+Enables default login form
+
+---
+
+---
+
+# 🧠 FLOW OF AUTHENTICATION
+
+---
+
+```text id="7hrmv0"
+1. User sends login request
+2. Security filter intercepts
+3. Calls UserDetailsService
+4. Validates credentials
+5. If correct → login success
+```
+
+---
+
+---
+
+# 📄 FILE: `CustomUserDetailsService.java`
+
+---
+
+## Code:
+
+```java id="pj7wgi"
+@Service
+public class CustomUserDetailsService implements UserDetailsService {
+
+    @Autowired
+    private UserRepo userRepo;
+
+    @Override
+    public UserDetails loadUserByUsername(String username) {
+
+        User user = userRepo.findByUsername(username);
+
+        return new org.springframework.security.core.userdetails.User(
+            user.getUsername(),
+            user.getPassword(),
+            new ArrayList<>()
+        );
+    }
+}
+```
+
+---
+
+# 🔍 DEEP EXPLANATION
+
+---
+
+## ✅ `UserDetailsService`
+
+---
+
+### 👉 What?
+
+Interface used by Spring Security
+
+---
+
+### 👉 Purpose:
+
+> Fetch user from database
+
+---
+
+---
+
+## 🔥 METHOD: `loadUserByUsername()`
+
+---
+
+### 👉 Called automatically during login
+
+---
+
+### Flow:
+
+```text id="78z1u4"
+1. User enters username
+2. Spring calls this method
+3. Fetch user from DB
+4. Return UserDetails
+```
+
+---
+
+---
+
+## 🔥 `UserDetails`
+
+---
+
+👉 Object containing:
+
+* username
+* password
+* roles
+
+---
+
+---
+
+# 🔐 PASSWORD ENCODING (VERY IMPORTANT)
+
+---
+
+## Example:
+
+```java id="k3b64r"
+@Bean
+public PasswordEncoder passwordEncoder() {
+    return new BCryptPasswordEncoder();
+}
+```
+
+---
+
+## 👉 Why?
+
+❌ Never store plain passwords
+✅ Store hashed passwords
+
+---
+
+---
+
+## 🔬 Example:
+
+```text id="3m43o1"
+password = "1234"
+stored = "$2a$10$Xyz..."
+```
+
+---
+
+---
+
+# 🔥 AUTHENTICATION FLOW (FULL)
+
+---
+
+```text id="q2p5q3"
+1. Request comes
+2. Filter intercepts
+3. Username/password extracted
+4. Call UserDetailsService
+5. Compare passwords
+6. If match → authenticated
+7. SecurityContext updated
+```
+
+---
+
+---
+
+# 🔥 SECURITY CONTEXT
+
+---
+
+## 👉 What?
+
+Stores:
+
+* Logged-in user details
+
+---
+
+---
+
+# 🔥 SESSION MANAGEMENT
+
+---
+
+## Default:
+
+👉 Session-based authentication
+
+---
+
+Flow:
+
+```text id="a5hw9l"
+Login → Session created → Session ID stored → reused
+```
+
+---
+
+---
+
+# 🔥 AUTHORIZATION (ROLES)
+
+---
+
+Example:
+
+```java id="u9xp59"
+.hasRole("ADMIN")
+```
+
+---
+
+---
+
+# 🧠 INTERVIEW QUESTIONS
+
+---
+
+### Q1: How does Spring Security work internally?
+
+👉 Talk about:
+
+* Filter chain
+* UserDetailsService
+* Authentication flow
+
+---
+
+---
+
+### Q2: Difference between Authentication & Authorization?
+
+Already covered
+
+---
+
+---
+
+### Q3: Why password encoder?
+
+👉 Security
+
+---
+
+---
+
+# 🧠 FINAL SECURITY ANSWER
+
+---
+
+> “Spring Security secures the application using a filter chain that intercepts requests and performs authentication and authorization. User credentials are validated using a custom UserDetailsService that fetches data from the database. Passwords are securely stored using hashing algorithms like BCrypt, and access to endpoints is controlled via configuration rules.”

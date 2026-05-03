@@ -1,0 +1,394 @@
+# 🚀 1. DOCKER (VERY IMPORTANT 🔥)
+
+---
+
+# 🧠 WHAT IS DOCKER?
+
+👉 Containerization tool
+👉 Package app + dependencies → run anywhere
+
+---
+
+## 🔥 SIMPLE:
+
+👉 “Write once → run anywhere”
+
+---
+
+---
+
+# 🧠 WHY DOCKER?
+
+---
+
+* No environment issues
+* Easy deployment
+* Lightweight (faster than VM)
+
+---
+
+---
+
+# 🧠 WHERE USED?
+
+---
+
+👉 In real projects:
+
+* Package Spring Boot app
+* Deploy in cloud / servers
+
+---
+
+---
+
+# 🧠 WHEN USED?
+
+---
+
+👉 When:
+
+* App needs to run in multiple environments
+* Microservices deployment
+
+---
+
+---
+
+# 🧠 HOW DOCKER WORKS (INTERNAL)
+
+---
+
+```text
+Dockerfile → Image → Container
+```
+
+---
+
+---
+
+## 🔹 Dockerfile
+
+👉 Instructions to build app
+
+```dockerfile
+FROM openjdk:17
+COPY app.jar app.jar
+ENTRYPOINT ["java","-jar","app.jar"]
+```
+
+---
+
+---
+
+## 🔹 IMAGE
+
+👉 Blueprint of app
+
+---
+
+---
+
+## 🔹 CONTAINER
+
+👉 Running instance of image
+
+---
+
+---
+
+# 🧠 INTERNAL FLOW
+
+---
+
+```text
+Write Dockerfile
+ ↓
+Build Image
+ ↓
+Run Container
+ ↓
+App runs inside container
+```
+
+---
+
+---
+
+# 🧠 PROJECT USAGE (VERY IMPORTANT 🔥)
+
+---
+
+👉 You can say (realistic):
+
+> “We used Docker to containerize our Spring Boot services so that they can run consistently across environments like dev, test, and production.”
+
+---
+
+---
+
+# 🧠 INTERVIEW QUESTIONS
+
+---
+
+## 🔥 Q: Docker vs VM?
+
+| Docker      | VM      |
+| ----------- | ------- |
+| Lightweight | Heavy   |
+| Fast        | Slow    |
+| Shared OS   | Full OS |
+
+---
+
+---
+
+## 🎯 FINAL INTERVIEW LINE
+
+> “Docker helps in packaging application with all dependencies into a container, ensuring consistent deployment across environments.”
+
+---
+
+---
+
+# 🚀 2. AWS (VERY IMPORTANT 🔥🔥🔥)
+
+---
+
+# 🧠 WHAT IS AWS?
+
+👉 Cloud platform by Amazon Web Services
+
+---
+
+---
+
+# 🧠 WHY AWS?
+
+---
+
+* No need to manage servers
+* Scalable
+* Pay-as-you-go
+
+---
+
+---
+
+# 🧠 WHERE USED?
+
+---
+
+👉 Hosting applications
+👉 Database
+👉 Storage
+
+---
+
+---
+
+# 🧠 IMPORTANT SERVICES (YOU MUST KNOW)
+
+---
+
+---
+
+## 🔥 1. EC2 (MOST IMPORTANT)
+
+---
+
+### ✅ WHAT?
+
+👉 Virtual server
+
+---
+
+### 📍 USE:
+
+👉 Deploy Spring Boot app
+
+---
+
+---
+
+## 🔥 2. S3
+
+---
+
+### ✅ WHAT?
+
+👉 Object storage
+
+---
+
+### 📍 USE:
+
+👉 Store files
+
+---
+
+---
+
+## 🔥 3. RDS
+
+---
+
+### ✅ WHAT?
+
+👉 Managed database
+
+---
+
+### 📍 USE:
+
+👉 Oracle / MySQL DB
+
+---
+
+---
+
+## 🔥 4. ELB (Load Balancer)
+
+---
+
+### ✅ WHAT?
+
+👉 Distribute traffic
+
+---
+
+---
+
+## 🔥 5. IAM
+
+---
+
+### ✅ WHAT?
+
+👉 Access control
+
+---
+
+---
+
+## 🔥 6. CloudWatch
+
+---
+
+### ✅ WHAT?
+
+👉 Monitoring + logs
+
+---
+
+---
+
+# 🧠 HOW AWS WORKS (SIMPLIFIED)
+
+---
+
+```text
+Client → Load Balancer → EC2 → Application → RDS
+```
+
+---
+
+---
+
+# 🧠 PROJECT USAGE (REALISTIC)
+
+---
+
+👉 Even if partial exposure:
+
+> “Our applications are deployed on cloud infrastructure where services run on virtual servers, and we use managed databases and monitoring tools for better scalability and reliability.”
+
+---
+
+---
+
+# 🧠 INTERVIEW QUESTIONS
+
+---
+
+## 🔥 Q: What is EC2?
+
+👉 Virtual server
+
+---
+
+---
+
+## 🔥 Q: What is S3?
+
+👉 Storage
+
+---
+
+---
+
+## 🔥 Q: What is RDS?
+
+👉 Managed DB
+
+---
+
+---
+
+## 🔥 Q: How scaling works?
+
+👉 Auto-scaling + load balancer
+
+---
+
+---
+
+# 🎯 FINAL INTERVIEW ANSWER (COMBINED)
+
+---
+
+👉 If interviewer asks:
+
+**“Have you used Docker and AWS?”**
+
+---
+
+> “Yes, I have basic working knowledge of Docker and AWS.
+>
+> I’ve used Docker to containerize Spring Boot applications so they can run consistently across environments.
+>
+> Regarding AWS, I’m familiar with core services like EC2 for hosting applications, RDS for database, and S3 for storage. I understand how applications are deployed and scaled in cloud environments using load balancing and monitoring tools.”
+
+---
+
+---
+
+# 🔥 IMPORTANT STRATEGY
+
+---
+
+## ❌ Don’t say:
+
+* “I am expert in AWS”
+
+---
+
+## ✅ Say:
+
+* “I have working knowledge and understanding of deployment and usage”
+
+👉 This is **perfect for 4 years**
+
+---
+
+---
+
+# 🧠 NOW YOU ARE 100% COMPLETE 🔥
+
+---
+
+You now covered:
+
+```text
+Java → Spring → DB → Kafka → Security → Microservices
+→ SQL → Batch → Linux → Git → Docker → AWS

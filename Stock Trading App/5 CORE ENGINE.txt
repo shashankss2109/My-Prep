@@ -1,0 +1,432 @@
+# 🔥 LAYER 5: CORE ENGINE — `MarketEngine.java` (HEART OF TRADING SYSTEM)
+
+---
+
+## 🧠 5.0 — WHAT IS A MARKET ENGINE?
+
+---
+
+### 👉 Simple Meaning:
+
+> A system that **matches BUY and SELL orders**
+
+---
+
+### 👉 Real-world example:
+
+Stock exchanges like:
+
+* NSE
+* BSE
+
+👉 Use **matching engines**
+
+---
+
+### 🧠 Interview Line:
+
+> “The MarketEngine simulates a basic order matching engine similar to real-world exchanges, matching buy and sell orders based on price priority.”
+
+---
+
+---
+
+# ⚙️ 5.1 — PROBLEM STATEMENT
+
+---
+
+Users place orders:
+
+```text
+User A → BUY 10 shares @ ₹100
+User B → SELL 10 shares @ ₹95
+```
+
+👉 Should trade happen?
+
+✅ YES — because:
+
+* Buy price ≥ Sell price
+
+---
+
+---
+
+# 🔥 5.2 — BASIC LOGIC (CORE IDEA)
+
+---
+
+```text
+1. Collect orders
+2. Separate BUY and SELL
+3. Sort orders
+4. Match orders
+5. Execute trade
+```
+
+---
+
+---
+
+# 📄 TYPICAL STRUCTURE OF `MarketEngine.java`
+
+---
+
+```java id="8pvlfy"
+public class MarketEngine {
+
+    private List<TradeOrder> buyOrders = new ArrayList<>();
+    private List<TradeOrder> sellOrders = new ArrayList<>();
+
+    public void placeOrder(TradeOrder order) {
+        if(order.getType().equals("BUY")) {
+            buyOrders.add(order);
+        } else {
+            sellOrders.add(order);
+        }
+
+        matchOrders();
+    }
+}
+```
+
+---
+
+# 🔍 STEP-BY-STEP DEEP DIVE
+
+---
+
+## ✅ 1. ORDER STORAGE
+
+---
+
+```java id="3p9r3o"
+List<TradeOrder> buyOrders;
+List<TradeOrder> sellOrders;
+```
+
+---
+
+### 👉 Why separate lists?
+
+Because:
+
+* Buy logic ≠ Sell logic
+
+---
+
+---
+
+## ✅ 2. ORDER TYPES
+
+---
+
+```java id="q9o8rn"
+order.getType().equals("BUY")
+```
+
+---
+
+### 👉 Types:
+
+| Type | Meaning          |
+| ---- | ---------------- |
+| BUY  | Want to purchase |
+| SELL | Want to sell     |
+
+---
+
+---
+
+# 🔥 5.3 — SORTING LOGIC (VERY IMPORTANT)
+
+---
+
+## 👉 WHY SORT?
+
+Because matching depends on **price priority**
+
+---
+
+## RULES:
+
+```text
+BUY → Highest price first (DESC)
+SELL → Lowest price first (ASC)
+```
+
+---
+
+---
+
+## 🔬 CODE:
+
+```java id="60gcxg"
+buyOrders.sort((a, b) -> Double.compare(b.getPrice(), a.getPrice()));
+sellOrders.sort((a, b) -> Double.compare(a.getPrice(), b.getPrice()));
+```
+
+---
+
+---
+
+## 🧠 WHY?
+
+👉 Buyers want lowest price
+👉 Sellers want highest price
+
+👉 System matches **best possible trade**
+
+---
+
+---
+
+# 🔥 5.4 — MATCHING ALGORITHM (CORE)
+
+---
+
+## 🔬 CODE:
+
+```java id="tnw4cs"
+while(!buyOrders.isEmpty() && !sellOrders.isEmpty()) {
+
+    TradeOrder buy = buyOrders.get(0);
+    TradeOrder sell = sellOrders.get(0);
+
+    if(buy.getPrice() >= sell.getPrice()) {
+
+        int quantity = Math.min(buy.getQuantity(), sell.getQuantity());
+
+        buy.setQuantity(buy.getQuantity() - quantity);
+        sell.setQuantity(sell.getQuantity() - quantity);
+
+        if(buy.getQuantity() == 0) buyOrders.remove(0);
+        if(sell.getQuantity() == 0) sellOrders.remove(0);
+
+    } else {
+        break;
+    }
+}
+```
+
+---
+
+# 🔍 LINE-BY-LINE EXPLANATION
+
+---
+
+## ✅ `while(!buyOrders.isEmpty() && !sellOrders.isEmpty())`
+
+👉 Loop until:
+
+* Either BUY or SELL list is empty
+
+---
+
+---
+
+## ✅ `buy.getPrice() >= sell.getPrice()`
+
+👉 Matching condition
+
+---
+
+### 👉 WHY?
+
+Because:
+
+* Buyer agrees to pay ≥ seller price
+
+---
+
+---
+
+## ✅ `Math.min(...)`
+
+---
+
+### 👉 Why?
+
+Because:
+
+* Partial trades possible
+
+---
+
+### Example:
+
+```text
+BUY = 10 shares
+SELL = 5 shares
+```
+
+👉 Only 5 shares traded
+
+---
+
+---
+
+## ✅ QUANTITY UPDATE
+
+---
+
+```java id="a8dz55"
+buy.setQuantity(...)
+sell.setQuantity(...)
+```
+
+---
+
+👉 Reduce remaining quantity
+
+---
+
+---
+
+## ✅ REMOVE COMPLETED ORDERS
+
+---
+
+```java id="g14m7d"
+if(qty == 0) remove();
+```
+
+---
+
+---
+
+# 🔥 5.5 — PARTIAL MATCHING (VERY IMPORTANT)
+
+---
+
+## Scenario:
+
+```text
+BUY → 10 shares
+SELL → 4 shares
+```
+
+---
+
+## Result:
+
+```text
+Trade = 4 shares
+Remaining BUY = 6 shares
+```
+
+---
+
+---
+
+# 🔥 5.6 — TIME PRIORITY (ADVANCED CONCEPT)
+
+---
+
+👉 Real systems also use:
+
+```text
+Price Priority → Time Priority
+```
+
+---
+
+Meaning:
+
+* Same price → earlier order wins
+
+---
+
+👉 You can mention this as improvement
+
+---
+
+---
+
+# 🔥 5.7 — DATA FLOW WITH SERVICE
+
+---
+
+```text
+Controller → Service → MarketEngine → Repository
+```
+
+---
+
+---
+
+## FLOW:
+
+```text
+1. User places order
+2. Service receives
+3. Service calls MarketEngine
+4. MarketEngine matches orders
+5. Service saves results
+```
+
+---
+
+---
+
+# 🔥 5.8 — LIMITATIONS (VERY IMPORTANT FOR INTERVIEW)
+
+---
+
+You should mention:
+
+❌ In-memory lists (not scalable)
+❌ No concurrency handling
+❌ No distributed system
+
+---
+
+---
+
+# 🚀 HOW TO IMPROVE (INTERVIEW GOLD)
+
+---
+
+👉 Say this confidently:
+
+* Use **PriorityQueue** instead of List
+* Use **Kafka** for order streaming
+* Use **multithreading**
+* Store orders in DB
+* Add **order book system**
+
+---
+
+---
+
+# 🧠 FINAL MARKET ENGINE ANSWER
+
+---
+
+> “The MarketEngine is responsible for matching buy and sell orders using price-priority logic. Buy orders are sorted in descending order of price, while sell orders are sorted in ascending order. The engine iteratively matches orders where the buy price is greater than or equal to the sell price, supporting partial fills. This simulates the behavior of real-world trading systems, although in a simplified in-memory form.”
+
+---
+
+---
+
+# 🔥 WHAT INTERVIEWER MAY ASK
+
+---
+
+### Q1: How does matching work?
+
+👉 Explain price condition + sorting
+
+---
+
+### Q2: Can partial orders happen?
+
+👉 YES → explain `Math.min()`
+
+---
+
+### Q3: Is it scalable?
+
+👉 NO → suggest improvements
+
+---

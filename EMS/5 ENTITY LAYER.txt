@@ -1,0 +1,484 @@
+# 🚀 LAYER 5: ENTITY LAYER (JPA + HIBERNATE)
+
+This layer contains classes like:
+
+* `Employee.java`
+* `User.java`
+
+👉 These represent **tables in your database**
+
+---
+
+# 📄 WHAT IS AN ENTITY?
+
+👉 An **Entity** is a Java class mapped to a database table.
+
+---
+
+## 🔥 Example Structure
+
+```java id="jcd1qo"
+@Entity
+@Table(name = "employees")
+public class Employee {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private String name;
+    private String email;
+}
+```
+
+---
+
+# 🧠 CORE CONCEPT
+
+```text id="0ejiz3"
+Java Object ⇄ Hibernate ⇄ Database Table
+```
+
+👉 Hibernate converts:
+
+* Object → Row (INSERT)
+* Row → Object (SELECT)
+
+---
+
+# 🔍 LINE-BY-LINE + KEYWORD EXPLANATION
+
+---
+
+# 🔹 1. `@Entity`
+
+---
+
+### Meaning:
+
+👉 Marks class as a JPA entity
+
+---
+
+### 🔥 INTERNAL WORKING
+
+When app starts:
+
+1. Spring scans classes
+2. Finds `@Entity`
+3. Registers it with Hibernate
+4. Maps it to table
+
+---
+
+### 🧠 Interview Line:
+
+> "@Entity marks a class for ORM mapping with a database table."
+
+---
+
+---
+
+# 🔹 2. `@Table(name = "employees")`
+
+---
+
+### Meaning:
+
+👉 Specifies table name
+
+---
+
+### If NOT used:
+
+👉 Default = class name (`employee`)
+
+---
+
+### 🔥 INTERNAL:
+
+Hibernate creates SQL like:
+
+```sql id="1e6kw6"
+CREATE TABLE employees (...)
+```
+
+---
+
+---
+
+# 🔹 3. `private class Employee`
+
+---
+
+### Meaning:
+
+* Represents one row in table
+
+---
+
+---
+
+# 🔹 4. `@Id`
+
+```java id="h52n0f"
+@Id
+private Long id;
+```
+
+---
+
+### Meaning:
+
+👉 Primary key
+
+---
+
+### 🔥 INTERNAL:
+
+* Uniquely identifies each row
+* Required for JPA
+
+---
+
+### 🧠 Interview Answer:
+
+> "@Id defines the primary key of the entity."
+
+---
+
+---
+
+# 🔹 5. `@GeneratedValue`
+
+```java id="3pnkkq"
+@GeneratedValue(strategy = GenerationType.IDENTITY)
+```
+
+---
+
+### Meaning:
+
+👉 Auto-generates ID
+
+---
+
+## 🔍 Strategies:
+
+| Strategy | Meaning                     |
+| -------- | --------------------------- |
+| IDENTITY | Auto-increment (DB handles) |
+| AUTO     | Hibernate decides           |
+| SEQUENCE | Uses DB sequence            |
+| TABLE    | Uses table for ID           |
+
+---
+
+### 🔥 INTERNAL FLOW (IDENTITY)
+
+```text id="t2ttdn"
+Insert record
+ → DB generates ID
+ → Hibernate fetches ID
+ → Sets in object
+```
+
+---
+
+### 🧠 Interview Line:
+
+> "GenerationType.IDENTITY uses database auto-increment mechanism."
+
+---
+
+---
+
+# 🔹 6. FIELDS
+
+```java id="w9psb1"
+private String name;
+private String email;
+```
+
+---
+
+### Meaning:
+
+👉 Columns in table
+
+---
+
+### Default mapping:
+
+| Java Type | DB Type |
+| --------- | ------- |
+| String    | VARCHAR |
+| int       | INT     |
+| Long      | BIGINT  |
+
+---
+
+---
+
+# 🔥 IMPORTANT ANNOTATIONS (VERY COMMON)
+
+---
+
+## 🔹 `@Column`
+
+```java id="a9p7f0"
+@Column(name = "employee_name", nullable = false)
+```
+
+---
+
+### Keywords:
+
+* `name` → column name
+* `nullable=false` → NOT NULL constraint
+
+---
+
+---
+
+## 🔹 `@Transient`
+
+```java id="uqk2dj"
+@Transient
+private int temp;
+```
+
+---
+
+### Meaning:
+
+👉 Not stored in DB
+
+---
+
+---
+
+## 🔹 `@Lob`
+
+```java id="hh1fbb"
+@Lob
+private String description;
+```
+
+---
+
+### Meaning:
+
+👉 Large object (TEXT/BLOB)
+
+---
+
+---
+
+# 🔥 RELATIONSHIPS (VERY IMPORTANT)
+
+---
+
+## 🔹 1. `@OneToOne`
+
+```java id="qvvh0n"
+@OneToOne
+private Profile profile;
+```
+
+---
+
+### Meaning:
+
+👉 One-to-one relation
+
+---
+
+---
+
+## 🔹 2. `@OneToMany`
+
+```java id="0a31xq"
+@OneToMany(mappedBy = "employee")
+private List<Task> tasks;
+```
+
+---
+
+### Meaning:
+
+👉 One employee → many tasks
+
+---
+
+---
+
+## 🔹 3. `@ManyToOne`
+
+```java id="4rcckg"
+@ManyToOne
+@JoinColumn(name = "dept_id")
+private Department dept;
+```
+
+---
+
+### Meaning:
+
+👉 Many employees → one department
+
+---
+
+---
+
+## 🔹 4. `@ManyToMany`
+
+```java id="0ok3qg"
+@ManyToMany
+private List<Role> roles;
+```
+
+---
+
+---
+
+# 🔥 FETCH TYPES (IMPORTANT)
+
+---
+
+## 🔹 `FetchType.LAZY`
+
+* Loads only when needed
+
+## 🔹 `FetchType.EAGER`
+
+* Loads immediately
+
+---
+
+### 🧠 Interview Line:
+
+> "Lazy loading improves performance by delaying data fetching."
+
+---
+
+---
+
+# 🔥 CASCADE TYPES
+
+---
+
+```java id="k3jw0v"
+cascade = CascadeType.ALL
+```
+
+---
+
+### Meaning:
+
+👉 Parent operation affects child
+
+---
+
+### Example:
+
+* Delete employee → delete tasks
+
+---
+
+---
+
+# 🔥 HIBERNATE INTERNAL WORKING
+
+---
+
+## 🔹 STEP 1: Entity Scan
+
+```text id="gtu5x8"
+Spring Boot starts
+ → scans @Entity
+```
+
+---
+
+## 🔹 STEP 2: Create Mapping
+
+```text id="iknn76"
+Maps class → table
+fields → columns
+```
+
+---
+
+## 🔹 STEP 3: SQL Generation
+
+```text id="6lce75"
+INSERT, SELECT, UPDATE generated automatically
+```
+
+---
+
+---
+
+# 🔥 BEAN + ENTITY DIFFERENCE
+
+---
+
+| Bean              | Entity         |
+| ----------------- | -------------- |
+| Managed by Spring | Managed by JPA |
+| Business logic    | DB mapping     |
+
+---
+
+---
+
+# 🎯 INTERVIEW QUESTIONS
+
+---
+
+### Q1: What is Hibernate?
+
+👉 ORM framework
+
+---
+
+### Q2: What is JPA?
+
+👉 Specification (Hibernate implements it)
+
+---
+
+---
+
+### Q3: Difference between JPA & Hibernate?
+
+👉 JPA = interface
+👉 Hibernate = implementation
+
+---
+
+---
+
+### Q4: What is entity lifecycle?
+
+---
+
+## Lifecycle States:
+
+```text id="d34zrt"
+Transient → Persistent → Detached → Removed
+```
+
+---
+
+---
+
+# 🔥 INTERVIEW TRAP
+
+---
+
+❌ Thinking entity = table only
+✅ Entity = object + mapping + lifecycle
+
+---

@@ -1,0 +1,476 @@
+# 🚀 LAYER 6: REPOSITORY LAYER (SPRING DATA JPA)
+
+This layer is responsible for:
+
+* 🗄️ Database interaction
+* 📥 Fetching data
+* 📤 Saving data
+
+👉 WITHOUT writing SQL manually (in most cases)
+
+---
+
+# 📄 Typical Code
+
+```java id="0t3f6o"
+@Repository
+public interface EmployeeRepository extends JpaRepository<Employee, Long> {
+}
+```
+
+---
+
+# 🔥 CORE IDEA
+
+```text id="s6gk4k"
+Repository → Talks to DB
+Service → Talks to Repository
+```
+
+---
+
+# 🔍 LINE-BY-LINE + WORD-BY-WORD
+
+---
+
+# 🔹 1. `@Repository`
+
+---
+
+### Meaning:
+
+👉 Marks interface as repository component
+
+---
+
+### 🔥 INTERNAL WORKING
+
+Spring:
+
+* Detects this annotation
+* Registers it as a bean
+* Applies exception handling
+
+---
+
+### 🧠 BONUS (VERY IMPORTANT)
+
+Spring converts DB exceptions into:
+👉 `DataAccessException`
+
+---
+
+### 🧠 Interview Line:
+
+> "@Repository enables exception translation and marks persistence layer."
+
+---
+
+---
+
+# 🔹 2. `public interface EmployeeRepository`
+
+---
+
+### Why interface?
+
+👉 No implementation written manually
+
+---
+
+### 🔥 INTERNAL MAGIC
+
+Spring creates implementation at runtime using:
+👉 **Proxy Pattern**
+
+---
+
+---
+
+# 🔹 3. `extends JpaRepository<Employee, Long>`
+
+---
+
+### 🔍 Breakdown:
+
+#### `JpaRepository`
+
+* Predefined interface
+* Provides CRUD operations
+
+---
+
+#### `<Employee, Long>`
+
+| Part     | Meaning          |
+| -------- | ---------------- |
+| Employee | Entity           |
+| Long     | Primary key type |
+
+---
+
+---
+
+# 🔥 WHAT YOU GET FOR FREE
+
+---
+
+## Methods automatically available:
+
+```java id="5q4u3z"
+save()
+findById()
+findAll()
+deleteById()
+count()
+existsById()
+```
+
+---
+
+---
+
+# 🔥 INTERNAL WORKING (VERY IMPORTANT)
+
+---
+
+## When you call:
+
+```java id="dmbh8i"
+repository.save(employee);
+```
+
+---
+
+### Flow:
+
+```text id="gbt8e7"
+Service calls Repository
+ ↓
+Proxy intercepts method
+ ↓
+Hibernate generates SQL
+ ↓
+Executes INSERT/UPDATE
+ ↓
+Returns result
+```
+
+---
+
+---
+
+# 🔥 METHOD NAMING MAGIC (MOST ASKED)
+
+---
+
+## Example:
+
+```java id="0s1dy8"
+List<Employee> findByName(String name);
+```
+
+---
+
+### 🔥 Spring converts this to:
+
+```sql id="wx5t3h"
+SELECT * FROM employees WHERE name = ?
+```
+
+---
+
+---
+
+## 🔍 Keywords:
+
+| Keyword | Meaning       |
+| ------- | ------------- |
+| findBy  | SELECT        |
+| And     | AND condition |
+| Or      | OR condition  |
+| Between | Range         |
+| Like    | Pattern match |
+
+---
+
+---
+
+## 🔥 Advanced Example:
+
+```java id="1v5rxf"
+List<Employee> findByNameAndEmail(String name, String email);
+```
+
+---
+
+### SQL Generated:
+
+```sql id="b6jhvt"
+SELECT * FROM employees 
+WHERE name = ? AND email = ?
+```
+
+---
+
+---
+
+### 🧠 Interview Answer:
+
+> "Spring Data JPA derives queries from method names using naming conventions."
+
+---
+
+---
+
+# 🔥 CUSTOM QUERIES
+
+---
+
+## 🔹 Using `@Query`
+
+```java id="p9hd91"
+@Query("SELECT e FROM Employee e WHERE e.email = :email")
+Employee findByEmail(@Param("email") String email);
+```
+
+---
+
+### 🔍 Keywords:
+
+#### `@Query`
+
+* Custom JPQL query
+
+#### `:email`
+
+* Named parameter
+
+#### `@Param`
+
+* Maps parameter
+
+---
+
+---
+
+## 🔥 JPQL vs SQL
+
+---
+
+| JPQL              | SQL              |
+| ----------------- | ---------------- |
+| Uses entity names | Uses table names |
+| Object-based      | Table-based      |
+
+---
+
+---
+
+# 🔥 NATIVE QUERY
+
+---
+
+```java id="ngkmpb"
+@Query(value = "SELECT * FROM employees", nativeQuery = true)
+List<Employee> getAll();
+```
+
+---
+
+---
+
+# 🔥 PAGINATION (VERY IMPORTANT)
+
+---
+
+```java id="98pbdp"
+Page<Employee> findAll(Pageable pageable);
+```
+
+---
+
+### Meaning:
+
+👉 Fetch data in chunks
+
+---
+
+---
+
+# 🔥 SORTING
+
+---
+
+```java id="wj9k1l"
+findAll(Sort.by("name"));
+```
+
+---
+
+---
+
+# 🔥 TRANSACTIONS
+
+---
+
+## 🔹 What is Transaction?
+
+👉 Group of operations executed together
+
+---
+
+---
+
+## 🔹 Example:
+
+```java id="7o71ye"
+@Transactional
+public void saveEmployee(Employee e) {
+    repository.save(e);
+}
+```
+
+---
+
+---
+
+### 🔥 INTERNAL WORKING
+
+```text id="f6i45t"
+Start Transaction
+ ↓
+Execute query
+ ↓
+Commit OR Rollback
+```
+
+---
+
+---
+
+### 🧠 Interview Answer:
+
+> "@Transactional ensures atomicity of database operations."
+
+---
+
+---
+
+# 🔥 HIBERNATE BEHIND THE SCENES
+
+---
+
+## When you call:
+
+```java id="tdlkkd"
+findById(1L);
+```
+
+---
+
+### Flow:
+
+```text id="7ogz41"
+Repository
+ ↓
+EntityManager
+ ↓
+Hibernate Session
+ ↓
+SQL Execution
+ ↓
+Result mapped to object
+```
+
+---
+
+---
+
+# 🔥 ENTITY MANAGER (IMPORTANT)
+
+---
+
+## What is it?
+
+👉 Core JPA interface
+
+---
+
+### Responsibilities:
+
+* Persist objects
+* Remove objects
+* Find objects
+
+---
+
+---
+
+# 🔥 FIRST LEVEL CACHE
+
+---
+
+### Meaning:
+
+👉 Hibernate caches objects in session
+
+---
+
+### Benefit:
+
+* Avoid duplicate DB calls
+
+---
+
+---
+
+# 🎯 INTERVIEW QUESTIONS
+
+---
+
+### Q1: What is JpaRepository?
+
+👉 Interface providing CRUD operations
+
+---
+
+---
+
+### Q2: How does Spring generate queries?
+
+👉 Method name parsing
+
+---
+
+---
+
+### Q3: What is @Query?
+
+👉 Custom query annotation
+
+---
+
+---
+
+### Q4: What is transaction?
+
+👉 Atomic DB operation
+
+---
+
+---
+
+# ⚠️ INTERVIEW TRAPS
+
+---
+
+❌ Thinking SQL is always required
+✅ Spring generates SQL automatically
+
+---
+
+❌ Ignoring transactions
+✅ Important for consistency
+
+---

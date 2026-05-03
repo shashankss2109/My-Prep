@@ -1,0 +1,372 @@
+> 🚀 **LEVEL 4: MULTITHREADING + CONCURRENCY CODING (INTERVIEW LEVEL)**
+
+This is where interviewer checks:
+👉 “Do you really understand backend system behavior?”
+
+---
+
+# 🎯 WHAT YOU WILL MASTER
+
+```text
+Thread creation
+Synchronization
+Race condition
+Producer-Consumer
+ExecutorService
+Real-world concurrency
+```
+
+---
+
+# 🟢 QUESTION 1: CREATE THREAD (BASIC BUT MUST)
+
+---
+
+## ❓ Task:
+
+Print numbers using thread
+
+---
+
+## ✅ SOLUTION
+
+```java
+class MyThread extends Thread {
+    public void run() {
+        for (int i = 1; i <= 5; i++) {
+            System.out.println(i);
+        }
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        MyThread t = new MyThread();
+        t.start();
+    }
+}
+```
+
+---
+
+## 💡 BETTER (LAMBDA)
+
+```java
+new Thread(() -> {
+    System.out.println("Thread running");
+}).start();
+```
+
+---
+
+---
+
+public class Main {
+    public static void main(String[] args) {
+
+        new Thread(() -> {
+            for (int i = 1; i <= 10; i++) {
+                System.out.println(i);
+            }
+        }).start();
+    }
+}
+
+# 🟢 QUESTION 2: SYNCHRONIZATION (VERY IMPORTANT 🔥)
+
+---
+
+## ❓ Problem:
+
+Two threads updating same counter
+
+---
+
+## ❌ ISSUE:
+
+Race condition
+
+---
+
+## ✅ SOLUTION
+
+```java
+class Counter {
+    int count = 0;
+
+    synchronized void increment() {
+        count++;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) throws Exception {
+        Counter c = new Counter();
+
+        Thread t1 = new Thread(() -> {
+            for (int i = 0; i < 1000; i++) c.increment();
+        });
+
+        Thread t2 = new Thread(() -> {
+            for (int i = 0; i < 1000; i++) c.increment();
+        });
+
+        t1.start();
+        t2.start();
+
+        t1.join();
+        t2.join();
+
+        System.out.println(c.count);
+    }
+}
+```
+
+---
+
+## 💡 INTERVIEW POINT
+
+👉 Why synchronized?
+👉 Prevents race condition
+
+---
+
+---
+
+# 🟢 QUESTION 3: PRODUCER-CONSUMER (VERY IMPORTANT 🔥🔥🔥)
+
+---
+
+## ❓ Problem:
+
+One thread produces, another consumes
+
+---
+
+## ✅ SOLUTION
+
+```java
+import java.util.*;
+
+class Shared {
+    Queue<Integer> queue = new LinkedList<>();
+    int capacity = 5;
+
+    public synchronized void produce(int value) throws InterruptedException {
+        while (queue.size() == capacity) {
+            wait();
+        }
+
+        queue.add(value);
+        System.out.println("Produced: " + value);
+
+        notify();
+    }
+
+    public synchronized void consume() throws InterruptedException {
+        while (queue.isEmpty()) {
+            wait();
+        }
+
+        int val = queue.poll();
+        System.out.println("Consumed: " + val);
+
+        notify();
+    }
+}
+```
+
+---
+
+## 💡 VERY IMPORTANT
+
+👉 `wait()` → releases lock
+👉 `notify()` → wakes thread
+
+---
+
+---
+
+# 🟢 QUESTION 4: EXECUTOR SERVICE (MODERN WAY 🔥)
+
+---
+
+## ❓ Problem:
+
+Run multiple tasks
+
+---
+
+## ✅ SOLUTION
+
+```java
+import java.util.concurrent.*;
+
+public class Main {
+    public static void main(String[] args) {
+        ExecutorService executor = Executors.newFixedThreadPool(3);
+
+        for (int i = 1; i <= 5; i++) {
+            int task = i;
+            executor.submit(() -> {
+                System.out.println("Task " + task);
+            });
+        }
+
+        executor.shutdown();
+    }
+}
+```
+
+---
+
+## 💡 INTERVIEW POINT
+
+👉 Thread pool → better performance
+👉 Avoid creating threads manually
+
+---
+
+---
+
+# 🟢 QUESTION 5: CALLABLE vs RUNNABLE
+
+---
+
+## ❓ Task:
+
+Return result from thread
+
+---
+
+## ✅ SOLUTION
+
+```java
+import java.util.concurrent.*;
+
+public class Main {
+    public static void main(String[] args) throws Exception {
+        ExecutorService executor = Executors.newSingleThreadExecutor();
+
+        Callable<Integer> task = () -> 10 + 20;
+
+        Future<Integer> result = executor.submit(task);
+
+        System.out.println(result.get());
+
+        executor.shutdown();
+    }
+}
+```
+
+---
+
+## 💡 INTERVIEW POINT
+
+| Runnable     | Callable     |
+| ------------ | ------------ |
+| No return    | Return value |
+| No exception | Can throw    |
+
+---
+
+---
+
+# 🟢 QUESTION 6: DEADLOCK (IMPORTANT THEORY + CODE)
+
+---
+
+## ❓ Problem:
+
+Two threads waiting on each other
+
+---
+
+## ❌ Example:
+
+```java
+synchronized(lock1) {
+    synchronized(lock2) {}
+}
+
+synchronized(lock2) {
+    synchronized(lock1) {}
+}
+```
+
+---
+
+## 💡 FIX
+
+👉 Always lock in same order
+
+---
+
+---
+
+# 🟢 QUESTION 7: REAL INTERVIEW SCENARIO 🔥
+
+---
+
+## ❓ Problem:
+
+Avoid duplicate transaction
+
+---
+
+## ✅ APPROACH
+
+* Use synchronized block
+* Use DB constraint
+* Use idempotency key
+
+---
+
+---
+
+# 🧠 WHAT INTERVIEWER CHECKS
+
+---
+
+* Thread safety
+* Understanding of locks
+* Practical usage
+
+---
+
+---
+
+# 🚀 REAL INTERVIEW QUESTIONS
+
+---
+
+## 🔥 Q1: What is race condition?
+
+👉 Multiple threads modifying same data
+
+---
+
+---
+
+## 🔥 Q2: What is synchronized?
+
+👉 Only one thread at a time
+
+---
+
+---
+
+## 🔥 Q3: What is thread pool?
+
+👉 Reuse threads
+
+---
+
+---
+
+## 🔥 Q4: wait vs sleep?
+
+👉 wait → releases lock
+👉 sleep → does not
+
+---

@@ -1,0 +1,391 @@
+# ⚙️ LAYER 8: CONFIGURATION + `application.properties` (SYSTEM CONTROL CENTER)
+
+---
+
+## 🧠 8.0 — WHY CONFIGURATION EXISTS (START FROM ZERO)
+
+Your application needs to know:
+
+* Which database to connect to ❓
+* Which port to run on ❓
+* How Hibernate should behave ❓
+* Logging, security, etc. ❓
+
+👉 Hardcoding all this in Java ❌ BAD
+👉 So we externalize it into:
+
+> ✅ **Configuration files**
+
+---
+
+# 📄 FILE: `application.properties`
+
+---
+
+## Example:
+
+```properties id="y2apfw"
+server.port=8080
+
+spring.datasource.url=jdbc:mysql://localhost:3306/trading_db
+spring.datasource.username=root
+spring.datasource.password=1234
+
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.MySQLDialect
+```
+
+---
+
+# 🔍 LINE-BY-LINE DEEP EXPLANATION
+
+---
+
+## 🔹 1. `server.port=8080`
+
+---
+
+### 👉 What?
+
+Defines server port
+
+---
+
+### 🔬 Internally:
+
+* Embedded **Tomcat** listens on this port
+
+---
+
+### Example:
+
+```text id="72q8ub"
+http://localhost:8080
+```
+
+---
+
+---
+
+## 🔹 2. DATABASE CONFIGURATION
+
+---
+
+### ✅ `spring.datasource.url`
+
+```properties id="pmk4c8"
+jdbc:mysql://localhost:3306/trading_db
+```
+
+---
+
+### 🔍 Breakdown:
+
+| Part       | Meaning            |
+| ---------- | ------------------ |
+| jdbc       | Java DB connection |
+| mysql      | DB type            |
+| localhost  | DB server          |
+| 3306       | MySQL port         |
+| trading_db | database name      |
+
+---
+
+---
+
+### ✅ `spring.datasource.username`
+
+👉 DB username
+
+---
+
+### ✅ `spring.datasource.password`
+
+👉 DB password
+
+---
+
+---
+
+## 🔬 INTERNAL FLOW
+
+```text id="o2dkk6"
+1. Spring reads properties
+2. Creates DataSource object
+3. Establishes DB connection
+```
+
+---
+
+---
+
+# 🔥 8.1 — DATASOURCE (VERY IMPORTANT)
+
+---
+
+## 👉 What is DataSource?
+
+> Object that manages DB connections
+
+---
+
+## Internally:
+
+```text id="5sgngj"
+Connection Pool created
+Connections reused
+```
+
+---
+
+---
+
+# 🔥 8.2 — JPA / HIBERNATE SETTINGS
+
+---
+
+## ✅ `spring.jpa.hibernate.ddl-auto=update`
+
+---
+
+### 👉 What?
+
+Controls DB schema behavior
+
+---
+
+### Options:
+
+| Value    | Meaning         |
+| -------- | --------------- |
+| create   | drop + recreate |
+| update   | update schema   |
+| validate | check only      |
+| none     | do nothing      |
+
+---
+
+---
+
+### 🧠 Interview line:
+
+> “ddl-auto=update automatically updates the database schema based on entity changes.”
+
+---
+
+---
+
+## ✅ `spring.jpa.show-sql=true`
+
+---
+
+### 👉 What?
+
+Prints SQL queries in console
+
+---
+
+---
+
+## Example Output:
+
+```sql id="s9h4mb"
+select * from users;
+```
+
+---
+
+---
+
+## ✅ `hibernate.dialect`
+
+---
+
+### 👉 What?
+
+Tells Hibernate which SQL to generate
+
+---
+
+### Example:
+
+```properties id="dmw7z7"
+MySQLDialect
+```
+
+---
+
+👉 Because SQL differs across DBs
+
+---
+
+---
+
+# 🔥 8.3 — AUTO-CONFIGURATION (VERY IMPORTANT)
+
+---
+
+## 👉 How Spring uses properties?
+
+---
+
+### Flow:
+
+```text id="kn6hrp"
+1. Spring starts
+2. Reads application.properties
+3. Matches with AutoConfig classes
+4. Configures beans automatically
+```
+
+---
+
+---
+
+## Example:
+
+```text id="03g9np"
+spring.datasource.* → DataSourceAutoConfiguration
+```
+
+---
+
+---
+
+# 🔥 8.4 — APPLICATION.YML (ALTERNATIVE)
+
+---
+
+## Same config in YAML:
+
+```yaml id="e9vv6z"
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/trading_db
+```
+
+---
+
+---
+
+# 🔥 8.5 — ENVIRONMENT VARIABLES (ADVANCED)
+
+---
+
+Instead of:
+
+```properties id="gfl6s8"
+password=1234 ❌
+```
+
+Use:
+
+```text id="9qazp1"
+${DB_PASSWORD}
+```
+
+---
+
+👉 More secure
+
+---
+
+---
+
+# 🔥 8.6 — PROFILES (VERY IMPORTANT)
+
+---
+
+## Example:
+
+```properties id="g0sjkk"
+spring.profiles.active=dev
+```
+
+---
+
+---
+
+## Different configs:
+
+```text id="qrlcvl"
+application-dev.properties
+application-prod.properties
+```
+
+---
+
+---
+
+## 👉 Why?
+
+Different environments:
+
+| Env  | Purpose     |
+| ---- | ----------- |
+| dev  | development |
+| test | testing     |
+| prod | production  |
+
+---
+
+---
+
+# 🔥 8.7 — CONFIGURATION CLASSES
+
+---
+
+## Example:
+
+```java id="dmbxax"
+@Configuration
+public class AppConfig {
+
+    @Bean
+    public MyService myService() {
+        return new MyService();
+    }
+}
+```
+
+---
+
+---
+
+## 🔬 INTERNAL:
+
+* Bean registered in container
+* Managed by Spring
+
+---
+
+---
+
+# 🧠 FULL INTERNAL FLOW
+
+---
+
+```text id="npg1zj"
+1. App starts
+2. Reads properties file
+3. Auto-config triggered
+4. Beans created:
+    - DataSource
+    - EntityManager
+    - TransactionManager
+5. App ready
+```
+
+---
+
+---
+
+# 🧠 FINAL CONFIG LAYER ANSWER
+
+---
+
+> “The configuration layer uses application.properties to externalize application settings such as database connection, server port, and Hibernate behavior. Spring Boot reads these properties and applies auto-configuration to create and manage beans like DataSource and EntityManager. This approach ensures flexibility and environment-specific customization.”

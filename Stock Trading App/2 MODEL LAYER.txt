@@ -1,0 +1,492 @@
+# 🧱 LAYER 2: MODEL LAYER (FOUNDATION OF EVERYTHING)
+
+---
+
+## 🧠 2.0 — WHY MODEL LAYER EXISTS (START FROM ZERO)
+
+Before coding, think:
+
+👉 Your app is about **trading**
+
+So what exists in real world?
+
+* Users 👤
+* Accounts 💰
+* Orders 📊
+* Positions 📈
+
+👉 You must **store this data somewhere**
+
+That “somewhere” = **Database**
+
+👉 But Java cannot directly talk in SQL tables naturally
+So we use:
+
+---
+
+# 🔥 CORE CONCEPT: ORM (VERY IMPORTANT)
+
+---
+
+## 👉 Full Form:
+
+**Object Relational Mapping**
+
+---
+
+## 🧠 Meaning:
+
+> Converts Java Objects ↔ Database Tables automatically
+
+---
+
+## 🔬 Without ORM (manual way):
+
+```java
+// You would write SQL manually
+String sql = "INSERT INTO users VALUES (...)";
+```
+
+---
+
+## 🔬 With ORM (your project):
+
+```java
+User user = new User();
+userRepo.save(user);
+```
+
+👉 Hibernate converts it internally to SQL
+
+---
+
+## ⚙️ WHO DOES THIS?
+
+👉 JPA (Specification)
+👉 Hibernate (Implementation)
+
+---
+
+# 🧠 2.1 — WHAT IS JPA?
+
+---
+
+## 👉 JPA = Java Persistence API
+
+* It is NOT a tool
+* It is a **set of rules (interface/specification)**
+
+---
+
+## 👉 Hibernate = actual implementation
+
+---
+
+## 🔥 Interview line:
+
+> “JPA is a specification for ORM, and Hibernate is the most commonly used implementation of JPA.”
+
+---
+
+# 📄 NOW FILE BY FILE (ULTRA-DEEP)
+
+---
+
+# 🔹 FILE: `User.java`
+
+---
+
+## Full Code (reference)
+
+```java
+@Entity
+@Table(name = "users")
+public class User {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private String username;
+    private String password;
+    private String role;
+}
+```
+
+---
+
+# 🔍 MICROSCOPIC BREAKDOWN
+
+---
+
+## 🧩 1. `@Entity`
+
+---
+
+### 👉 What exactly happens?
+
+When Spring Boot starts:
+
+```text
+1. Classpath scanning starts
+2. Finds @Entity
+3. Registers it with Hibernate
+4. Creates mapping metadata
+```
+
+---
+
+### 👉 Internal Object Created:
+
+Hibernate creates something like:
+
+```text
+EntityMetadata(User)
+```
+
+---
+
+### 👉 What it stores:
+
+* Table name
+* Column mappings
+* Relationships
+
+---
+
+---
+
+## 🧩 2. `@Table(name = "users")`
+
+---
+
+### 👉 Why needed?
+
+Because:
+
+| Without it   | With it       |
+| ------------ | ------------- |
+| table = User | table = users |
+
+---
+
+### 👉 Internal mapping:
+
+```text
+User → users table
+```
+
+---
+
+---
+
+## 🧩 3. `@Id`
+
+---
+
+### 👉 What?
+
+Marks primary key
+
+---
+
+### 👉 Why DB needs it?
+
+* Fast lookup
+* Uniqueness
+* Indexing
+
+---
+
+---
+
+## 🧩 4. `@GeneratedValue(strategy = GenerationType.IDENTITY)`
+
+---
+
+### 👉 INTERNAL FLOW:
+
+```text
+1. You call save()
+2. Hibernate sees ID is null
+3. DB generates ID (AUTO_INCREMENT)
+4. Hibernate fetches generated ID
+5. Sets it back to object
+```
+
+---
+
+---
+
+## 🧩 5. FIELD MAPPING
+
+---
+
+### Example:
+
+```java
+private String username;
+```
+
+---
+
+### 🔬 Hibernate converts:
+
+```text
+Java Type → SQL Type
+String → VARCHAR
+Long → BIGINT
+int → INTEGER
+double → DOUBLE
+```
+
+---
+
+---
+
+# 🧠 2.2 — ENTITY LIFECYCLE (VERY IMPORTANT)
+
+---
+
+## 🔥 STATES:
+
+```text
+1. Transient
+2. Persistent
+3. Detached
+4. Removed
+```
+
+---
+
+### 👉 1. Transient
+
+```java
+User u = new User();
+```
+
+* Not saved
+* Not tracked
+
+---
+
+### 👉 2. Persistent
+
+```java
+userRepo.save(u);
+```
+
+* Stored in DB
+* Managed by Hibernate
+
+---
+
+### 👉 3. Detached
+
+* Object exists
+* Not tracked anymore
+
+---
+
+### 👉 4. Removed
+
+```java
+delete(u);
+```
+
+---
+
+---
+
+# 🔥 2.3 — RELATIONSHIPS (CRITICAL)
+
+---
+
+# 🔹 FILE: `Account.java`
+
+---
+
+```java
+@OneToOne
+private User user;
+```
+
+---
+
+## 🧠 WHAT IS RELATIONSHIP?
+
+👉 Linking tables
+
+---
+
+## 🔥 `@OneToOne`
+
+---
+
+### Meaning:
+
+```text
+1 User ↔ 1 Account
+```
+
+---
+
+### 🔬 DB Structure:
+
+```sql
+account table:
+user_id → foreign key
+```
+
+---
+
+---
+
+## 🔥 FOREIGN KEY (VERY IMPORTANT)
+
+---
+
+### 👉 What?
+
+A column that references another table
+
+---
+
+### Example:
+
+```sql
+account.user_id → users.id
+```
+
+---
+
+---
+
+# 🔹 FILE: `TradeOrder.java`
+
+---
+
+```java
+@ManyToOne
+private User user;
+```
+
+---
+
+## 🔥 `@ManyToOne`
+
+---
+
+### Meaning:
+
+```text
+Many orders → ONE user
+```
+
+---
+
+---
+
+## 🔬 WHY MANY?
+
+Because:
+
+* One user can place many trades
+
+---
+
+---
+
+# 🔹 FILE: `Position.java`
+
+---
+
+## Purpose:
+
+Tracks:
+
+* Stocks owned
+* Quantity
+
+---
+
+---
+
+# 🧠 2.4 — HOW HIBERNATE WORKS INTERNALLY
+
+---
+
+## When app starts:
+
+```text
+1. Scans @Entity classes
+2. Builds metadata
+3. Creates tables (if enabled)
+4. Prepares SQL queries
+```
+
+---
+
+---
+
+## When you call:
+
+```java
+userRepo.save(user);
+```
+
+---
+
+## Internal Flow:
+
+```text
+1. Object passed to Hibernate
+2. Converted to SQL
+3. SQL sent via JDBC
+4. DB executes
+5. Response returned
+```
+
+---
+
+---
+
+# 🧠 2.5 — PERSISTENCE CONTEXT (ADVANCED)
+
+---
+
+## 👉 What?
+
+Cache inside Hibernate
+
+---
+
+## Why?
+
+* Avoid multiple DB calls
+* Improve performance
+
+---
+
+---
+
+## Example:
+
+```java
+User u1 = findById(1);
+User u2 = findById(1);
+```
+
+👉 Only ONE DB call
+
+---
+
+---
+
+# 🧠 FINAL MODEL LAYER INTERVIEW ANSWER
+
+---
+
+> “The model layer consists of JPA entities that represent database tables. Using ORM, Hibernate maps Java objects to relational tables. Annotations like @Entity, @Id, and relationship mappings such as @OneToOne and @ManyToOne define structure and associations. Hibernate manages the entity lifecycle and persistence context to optimize database interaction.”
+
+---

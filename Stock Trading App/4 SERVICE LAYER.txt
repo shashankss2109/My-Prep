@@ -1,0 +1,405 @@
+# ⚙️ LAYER 4: SERVICE LAYER (BUSINESS LOGIC — HEART OF APPLICATION)
+
+---
+
+## 🧠 4.0 — WHY SERVICE LAYER EXISTS (START FROM ZERO)
+
+You have:
+
+* Model → structure of data ✅
+* Repository → DB operations ✅
+
+But…
+
+👉 Where do you write actual **logic of your application?**
+
+Example:
+
+* “When user places order → validate → match → save → update balance”
+
+👉 That logic **should NOT go in Controller or Repository**
+
+So we create:
+
+> ✅ **Service Layer = Brain of application**
+
+---
+
+# 🔥 RESPONSIBILITY OF SERVICE LAYER
+
+---
+
+| Task                 | Done by Service |
+| -------------------- | --------------- |
+| Business logic       | ✅               |
+| Validation           | ✅               |
+| Calling repositories | ✅               |
+| Calling core engine  | ✅               |
+| Transactions         | ✅               |
+
+---
+
+---
+
+# 📄 FILE: `TradeService.java`
+
+---
+
+## Typical Code
+
+```java id="8j7tlg"
+@Service
+public class TradeService {
+
+    @Autowired
+    private TradeRepo tradeRepo;
+
+    public void placeOrder(TradeOrder order) {
+        tradeRepo.save(order);
+    }
+}
+```
+
+---
+
+# 🔍 WORD-BY-WORD BREAKDOWN
+
+---
+
+## ✅ `@Service`
+
+---
+
+### 👉 What?
+
+Marks class as **Service Layer component**
+
+---
+
+### 👉 Internally:
+
+* Detected by `@ComponentScan`
+* Registered as **Spring Bean**
+
+---
+
+### 🔬 Equivalent to:
+
+```java id="6vsziz"
+@Component
+```
+
+---
+
+### 🧠 Interview line:
+
+> “@Service is a specialization of @Component used to define business logic classes.”
+
+---
+
+---
+
+## ✅ `public class TradeService`
+
+---
+
+👉 Managed by Spring container
+👉 Only ONE instance created (Singleton by default)
+
+---
+
+---
+
+## ✅ `@Autowired`
+
+---
+
+### 👉 What?
+
+Dependency Injection
+
+---
+
+### 👉 Meaning:
+
+> “Spring, give me the required object automatically”
+
+---
+
+---
+
+## 🔬 INTERNAL WORKING
+
+```text id="n8rv18"
+1. Spring starts
+2. Creates TradeRepo bean
+3. Creates TradeService bean
+4. Injects TradeRepo into TradeService
+```
+
+---
+
+---
+
+## 🔥 TYPES OF INJECTION (INTERVIEW)
+
+---
+
+### 1. Constructor Injection (BEST)
+
+```java id="74nnuz"
+public TradeService(TradeRepo tradeRepo) {
+    this.tradeRepo = tradeRepo;
+}
+```
+
+---
+
+### 2. Field Injection
+
+```java id="ivdoy3"
+@Autowired
+private TradeRepo tradeRepo;
+```
+
+---
+
+---
+
+## 🧠 WHY DI?
+
+---
+
+| Without DI       | With DI          |
+| ---------------- | ---------------- |
+| Tight coupling ❌ | Loose coupling ✅ |
+| Hard to test ❌   | Easy testing ✅   |
+
+---
+
+---
+
+# 🔥 METHOD: `placeOrder()`
+
+---
+
+```java id="8g2xoz"
+public void placeOrder(TradeOrder order) {
+    tradeRepo.save(order);
+}
+```
+
+---
+
+## 🔍 WHAT HAPPENS HERE?
+
+---
+
+```text id="u0b0tv"
+1. Controller sends request
+2. Service receives order
+3. Calls repository
+4. Data saved in DB
+```
+
+---
+
+---
+
+# 🧠 BUT IN YOUR PROJECT (IMPORTANT)
+
+Your real logic is NOT this simple.
+
+---
+
+## REAL FLOW:
+
+```text id="ln6a3x"
+1. Validate order
+2. Send to MarketEngine
+3. Match BUY/SELL
+4. Update positions
+5. Save trade
+```
+
+---
+
+👉 Service acts as **orchestrator**
+
+---
+
+---
+
+# 🔥 4.1 — BUSINESS LOGIC (VERY IMPORTANT)
+
+---
+
+## Example (Expanded):
+
+```java id="4yl51k"
+public void placeOrder(TradeOrder order) {
+
+    // Step 1: Validate
+    if(order.getQuantity() <= 0) {
+        throw new RuntimeException("Invalid quantity");
+    }
+
+    // Step 2: Send to engine
+    marketEngine.matchOrder(order);
+
+    // Step 3: Save
+    tradeRepo.save(order);
+}
+```
+
+---
+
+---
+
+## 🧠 INTERVIEW LINE
+
+> “The service layer encapsulates business logic and coordinates between controllers, repositories, and core components like the matching engine.”
+
+---
+
+---
+
+# 🔥 4.2 — TRANSACTIONS (VERY IMPORTANT)
+
+---
+
+## Example:
+
+```java id="dsrr93"
+@Transactional
+public void placeOrder(TradeOrder order) {
+```
+
+---
+
+## 👉 Why needed?
+
+Because:
+
+```text id="y8wdjc"
+1. Save order
+2. Update balance
+3. Update position
+```
+
+---
+
+👉 If one fails → ALL should rollback
+
+---
+
+---
+
+## 🔬 INTERNAL FLOW
+
+```text id="1t0xti"
+1. Transaction starts
+2. All DB operations tracked
+3. If success → commit
+4. If error → rollback
+```
+
+---
+
+---
+
+## 🧠 INTERVIEW LINE
+
+> “@Transactional ensures atomicity by wrapping multiple database operations into a single transaction.”
+
+---
+
+---
+
+# 🔥 4.3 — SERVICE CALL FLOW
+
+---
+
+## From Controller:
+
+```text id="73sm19"
+HTTP Request
+   ↓
+Controller
+   ↓
+Service
+   ↓
+Repository
+   ↓
+Database
+```
+
+---
+
+---
+
+# 🔥 4.4 — EXCEPTION HANDLING
+
+---
+
+## Example:
+
+```java id="7m9kbm"
+if(balance < orderAmount) {
+    throw new RuntimeException("Insufficient funds");
+}
+```
+
+---
+
+---
+
+## Why?
+
+👉 Business validation
+
+---
+
+---
+
+# 🔥 4.5 — LOOSE COUPLING (VERY IMPORTANT)
+
+---
+
+Instead of:
+
+```java id="z2gnbq"
+TradeRepo repo = new TradeRepo(); ❌
+```
+
+---
+
+We use:
+
+```java id="bqb3ap"
+@Autowired TradeRepo repo; ✅
+```
+
+---
+
+---
+
+# 🔥 4.6 — SERVICE vs CONTROLLER (INTERVIEW TRAP)
+
+---
+
+| Controller        | Service       |
+| ----------------- | ------------- |
+| Handles HTTP      | Handles logic |
+| Thin layer        | Thick layer   |
+| No business logic | Full logic    |
+
+---
+
+---
+
+# 🧠 FINAL SERVICE LAYER ANSWER
+
+---
+
+> “The service layer contains the core business logic of the application. It acts as an intermediary between controllers and repositories, ensuring proper validation, transaction management, and orchestration of components like the market engine. It uses dependency injection for loose coupling and maintainability.”

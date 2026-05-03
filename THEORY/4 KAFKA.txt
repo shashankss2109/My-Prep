@@ -1,0 +1,411 @@
+> 🚀 **KAFKA (DEEP INTERNALS + REAL PROJECT USAGE)**
+
+This is one of the **most asked topics** for 3–5 years backend engineers, especially in BFSI systems.
+
+---
+
+# 🧠 1. WHAT IS KAFKA?
+
+---
+
+## ✅ WHAT?
+
+👉 Distributed **event streaming platform**
+
+---
+
+## 🔥 SIMPLE MEANING:
+
+👉 System to **send, store, and process messages**
+
+---
+
+---
+
+## 🔥 WHY WE USE KAFKA?
+
+* Asynchronous processing
+* High throughput
+* Decoupling services
+* Fault tolerance
+
+---
+
+---
+
+## 📍 WHERE YOU USED IN PROJECT?
+
+👉 Example:
+
+* After transaction → publish event
+* Other services consume → notification / downstream processing
+
+---
+
+---
+
+# 🧠 2. KAFKA ARCHITECTURE (CORE)
+
+---
+
+```text id="0b8i8r"
+Producer → Topic → Partition → Broker → Consumer
+```
+
+---
+
+---
+
+## 🔹 PRODUCER
+
+👉 Sends message
+
+---
+
+## 🔹 CONSUMER
+
+👉 Reads message
+
+---
+
+## 🔹 BROKER
+
+👉 Kafka server
+
+---
+
+## 🔹 TOPIC
+
+👉 Category of messages
+
+---
+
+---
+
+# 🧠 3. PARTITIONS (VERY IMPORTANT 🔥)
+
+---
+
+## ✅ WHAT?
+
+👉 Topic is divided into partitions
+
+---
+
+---
+
+## 🔥 WHY?
+
+* Parallel processing
+* Scalability
+
+---
+
+---
+
+## 🔥 KEY POINT:
+
+👉 Ordering guaranteed **within partition only**
+
+---
+
+---
+
+## 📍 PROJECT USAGE:
+
+👉 Use key (like transactionId)
+👉 Ensures same key goes to same partition
+
+---
+
+---
+
+# 🧠 4. OFFSET (VERY IMPORTANT)
+
+---
+
+## ✅ WHAT?
+
+👉 Position of message in partition
+
+---
+
+---
+
+## 🔥 WHY?
+
+👉 Tracks which messages are consumed
+
+---
+
+---
+
+# 🧠 5. CONSUMER GROUP (VERY IMPORTANT 🔥)
+
+---
+
+## ✅ WHAT?
+
+👉 Group of consumers
+
+---
+
+---
+
+## 🔥 RULE:
+
+👉 One partition → one consumer (in a group)
+
+---
+
+---
+
+## 🔥 WHY?
+
+* Load balancing
+* Parallel processing
+
+---
+
+---
+
+# 🧠 6. KAFKA FLOW (END-TO-END)
+
+---
+
+```text id="6scbbd"
+Producer sends message
+ ↓
+Message stored in partition
+ ↓
+Consumer reads using offset
+ ↓
+Offset committed
+```
+
+---
+
+---
+
+# 🧠 7. MESSAGE DELIVERY GUARANTEE
+
+---
+
+## 🔹 At Most Once
+
+👉 May lose data
+
+---
+
+## 🔹 At Least Once (MOST COMMON)
+
+👉 No loss but duplicates possible
+
+---
+
+## 🔹 Exactly Once
+
+👉 No loss, no duplicates
+
+---
+
+---
+
+## 📍 PROJECT REALITY:
+
+👉 Mostly:
+
+> At least once + idempotency logic
+
+---
+
+---
+
+# 🧠 8. RETENTION
+
+---
+
+## ✅ WHAT?
+
+👉 How long messages stored
+
+---
+
+---
+
+## 🔥 WHY?
+
+👉 Replay messages if needed
+
+---
+
+---
+
+# 🧠 9. REBALANCING
+
+---
+
+## ✅ WHAT?
+
+👉 Redistribution of partitions when consumer changes
+
+---
+
+---
+
+# 🧠 10. PRODUCER INTERNALLY
+
+---
+
+```text id="kvmkhh"
+Send message
+ ↓
+Partition selected (by key)
+ ↓
+Batching
+ ↓
+Send to broker
+```
+
+---
+
+---
+
+# 🧠 11. CONSUMER INTERNALLY
+
+---
+
+```text id="4qztgw"
+Poll messages
+ ↓
+Process
+ ↓
+Commit offset
+```
+
+---
+
+---
+
+# 🧠 12. ERROR HANDLING
+
+---
+
+## 🔥 PROBLEMS:
+
+* Message failure
+* Duplicate processing
+
+---
+
+## 🔥 SOLUTIONS:
+
+* Retry
+* Dead Letter Queue (DLQ)
+* Idempotency
+
+---
+
+---
+
+# 🧠 13. IDEMPOTENCY (VERY IMPORTANT 🔥)
+
+---
+
+## ✅ WHAT?
+
+👉 Same request → same result
+
+---
+
+---
+
+## 📍 IN YOUR PROJECT:
+
+👉 Prevent duplicate transactions
+
+---
+
+---
+
+# 🧠 14. WHERE YOU USED KAFKA (PERFECT ANSWER)
+
+---
+
+> “In our project, after processing a transaction, we publish an event to Kafka. This event is consumed by downstream services like notification or audit services.
+>
+> We use Kafka to decouple services and handle high-volume asynchronous processing. Since Kafka provides at-least-once delivery, we implemented idempotency logic to avoid duplicate processing.”
+
+---
+
+---
+
+# 🧠 15. INTERVIEW QUESTIONS
+
+---
+
+## 🔥 Q1: What is partition?
+
+👉 Division of topic for scalability
+
+---
+
+---
+
+## 🔥 Q2: What is offset?
+
+👉 Position of message
+
+---
+
+---
+
+## 🔥 Q3: Why Kafka?
+
+👉 Async + scalable + decoupled
+
+---
+
+---
+
+## 🔥 Q4: How ordering maintained?
+
+👉 Only within partition
+
+---
+
+---
+
+## 🔥 Q5: How handle duplicates?
+
+👉 Idempotency
+
+---
+
+---
+
+## 🔥 Q6: What is consumer group?
+
+👉 Group of consumers sharing load
+
+---
+
+---
+
+# 🚀 REAL INTERVIEW LEVEL ANSWER
+
+---
+
+👉 If asked:
+
+**“Explain Kafka in your project”**
+
+---
+
+> “We use Kafka for asynchronous communication between microservices. After a transaction is processed, we publish an event to a Kafka topic. This allows downstream services to consume and process it independently.
+>
+> We use partitioning to enable parallel processing and ensure ordering using a key like transaction ID.
+>
+> Since Kafka provides at-least-once delivery, we implemented idempotency logic to handle duplicate messages.
+>
+> This setup helps us achieve scalability, loose coupling, and better performance.”

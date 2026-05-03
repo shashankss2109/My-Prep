@@ -1,0 +1,518 @@
+# 🚀 LAYER 8: CONTROLLER LAYER (REQUEST HANDLING)
+
+This layer is responsible for:
+
+* 🌐 Handling HTTP requests
+* 📥 Taking input from client
+* 📤 Returning response
+
+---
+
+# 📄 Typical Code
+
+```java
+@Controller
+public class EmployeeController {
+
+    @Autowired
+    private EmployeeService service;
+
+    @GetMapping("/employees")
+    public String getAllEmployees(Model model) {
+        model.addAttribute("employees", service.getAllEmployees());
+        return "employees";
+    }
+}
+```
+
+---
+
+# 🔥 BIG PICTURE FLOW
+
+```text
+Browser → Controller → Service → Repository → DB
+        ← Response ←
+```
+
+---
+
+# 🔍 LINE-BY-LINE + WORD-BY-WORD
+
+---
+
+# 🔹 1. `@Controller`
+
+---
+
+### Meaning:
+
+👉 Marks class as **Spring MVC controller**
+
+---
+
+### 🔥 INTERNAL WORKING
+
+Spring:
+
+1. Scans class
+2. Registers as bean
+3. Maps HTTP requests
+
+---
+
+### 🧠 Interview Answer:
+
+> "@Controller is used to handle web requests and return views."
+
+---
+
+---
+
+# 🔥 DIFFERENCE (VERY IMPORTANT)
+
+---
+
+## 🔹 `@Controller` vs `@RestController`
+
+---
+
+### `@Controller`
+
+* Returns HTML (Thymeleaf)
+
+---
+
+### `@RestController`
+
+```java
+@RestController
+```
+
+* Returns JSON
+
+---
+
+### 🔥 INTERNAL:
+
+```java
+@RestController = @Controller + @ResponseBody
+```
+
+---
+
+### 🧠 Interview Answer:
+
+> "@RestController is used for REST APIs and returns JSON response."
+
+---
+
+---
+
+# 🔹 2. `@Autowired`
+
+```java
+@Autowired
+private EmployeeService service;
+```
+
+---
+
+### Meaning:
+
+👉 Inject service into controller
+
+---
+
+### Flow:
+
+```text
+Controller → Service
+```
+
+---
+
+---
+
+# 🔹 3. `@GetMapping`
+
+```java
+@GetMapping("/employees")
+```
+
+---
+
+### Meaning:
+
+👉 Handles HTTP GET request
+
+---
+
+---
+
+## 🔍 HTTP METHODS
+
+| Method | Purpose    |
+| ------ | ---------- |
+| GET    | Fetch data |
+| POST   | Create     |
+| PUT    | Update     |
+| DELETE | Remove     |
+
+---
+
+---
+
+### 🧠 Interview Answer:
+
+> "@GetMapping maps HTTP GET requests to handler methods."
+
+---
+
+---
+
+# 🔹 4. METHOD
+
+```java
+public String getAllEmployees(Model model)
+```
+
+---
+
+### 🔍 Keywords:
+
+#### `public`
+
+Accessible
+
+#### `String`
+
+Return type (view name)
+
+#### `Model`
+
+Used to send data to UI
+
+---
+
+---
+
+# 🔥 5. `Model`
+
+---
+
+```java
+model.addAttribute("employees", service.getAllEmployees());
+```
+
+---
+
+### Meaning:
+
+👉 Pass data to frontend
+
+---
+
+### 🔍 Keywords:
+
+#### `addAttribute(key, value)`
+
+* key → variable name in HTML
+* value → actual data
+
+---
+
+---
+
+# 🔥 6. `return "employees";`
+
+---
+
+### Meaning:
+
+👉 Return view name
+
+---
+
+### 🔥 INTERNAL WORKING
+
+Spring:
+
+1. Looks in:
+
+```text
+src/main/resources/templates/
+```
+
+2. Finds:
+
+```text
+employees.html
+```
+
+---
+
+---
+
+# 🔥 FULL FLOW (VERY IMPORTANT)
+
+---
+
+```text
+User opens /employees
+ ↓
+Controller method triggered
+ ↓
+Service called
+ ↓
+Data fetched from DB
+ ↓
+Added to Model
+ ↓
+Thymeleaf renders HTML
+ ↓
+Response sent
+```
+
+---
+
+---
+
+# 🔥 REST CONTROLLER EXAMPLE
+
+---
+
+```java
+@RestController
+@RequestMapping("/api/employees")
+public class EmployeeRestController {
+
+    @Autowired
+    private EmployeeService service;
+
+    @GetMapping
+    public List<Employee> getAll() {
+        return service.getAllEmployees();
+    }
+}
+```
+
+---
+
+---
+
+# 🔍 NEW KEYWORDS
+
+---
+
+## 🔹 `@RequestMapping`
+
+---
+
+### Meaning:
+
+👉 Base URL mapping
+
+---
+
+---
+
+## 🔹 `@ResponseBody`
+
+---
+
+### Meaning:
+
+👉 Return JSON instead of view
+
+---
+
+---
+
+# 🔥 REQUEST PARAMETERS
+
+---
+
+## 🔹 `@PathVariable`
+
+```java
+@GetMapping("/{id}")
+public Employee get(@PathVariable Long id)
+```
+
+---
+
+### Meaning:
+
+👉 Extract value from URL
+
+---
+
+---
+
+## 🔹 `@RequestParam`
+
+```java
+@GetMapping("/search")
+public String search(@RequestParam String name)
+```
+
+---
+
+---
+
+## 🔹 `@RequestBody`
+
+```java
+@PostMapping
+public Employee save(@RequestBody Employee e)
+```
+
+---
+
+### Meaning:
+
+👉 Convert JSON → Java object
+
+---
+
+---
+
+# 🔥 JACKSON (VERY IMPORTANT)
+
+---
+
+## What is it?
+
+👉 JSON converter
+
+---
+
+### Flow:
+
+```text
+JSON → Jackson → Java Object
+Java Object → Jackson → JSON
+```
+
+---
+
+---
+
+# 🔥 VALIDATION
+
+---
+
+```java
+@PostMapping
+public String save(@Valid Employee e)
+```
+
+---
+
+---
+
+# 🔥 EXCEPTION HANDLING
+
+---
+
+```java
+@ExceptionHandler(Exception.class)
+```
+
+---
+
+---
+
+# 🧠 INTERNAL FLOW (VERY IMPORTANT)
+
+---
+
+```text
+HTTP Request
+ ↓
+DispatcherServlet (Front Controller)
+ ↓
+Handler Mapping
+ ↓
+Controller Method
+ ↓
+Service
+ ↓
+Repository
+ ↓
+DB
+ ↓
+Response
+```
+
+---
+
+---
+
+# 🔥 DISPATCHER SERVLET (CORE)
+
+---
+
+## What is it?
+
+👉 Central controller of Spring MVC
+
+---
+
+### Responsibilities:
+
+* Route request
+* Call correct controller
+* Return response
+
+---
+
+---
+
+# 🎯 INTERVIEW QUESTIONS
+
+---
+
+### Q1: What is @Controller?
+
+👉 Handles web requests
+
+---
+
+---
+
+### Q2: Difference between @Controller & @RestController?
+
+👉 View vs JSON
+
+---
+
+---
+
+### Q3: What is DispatcherServlet?
+
+👉 Front controller managing requests
+
+---
+
+---
+
+### Q4: What is @RequestBody?
+
+👉 Converts JSON to Java object
+
+---
+
+---
+
+# ⚠️ INTERVIEW TRAPS
+
+---
+
+❌ Business logic in controller
+✅ Keep controller thin
+
+---
+
+❌ Returning entity directly in large apps
+✅ Use DTO (advanced concept)

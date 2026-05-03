@@ -1,0 +1,545 @@
+# 🚀 LAYER 4: `SecurityConfig.java` (SPRING SECURITY)
+
+This is where your application defines:
+
+* 🔐 Authentication (who you are)
+* 🛡️ Authorization (what you can access)
+
+---
+
+# 📄 Typical Code Structure
+
+Your file will look something like this:
+
+```java
+@Configuration
+@EnableWebSecurity
+public class SecurityConfig {
+
+    @Bean
+    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+        
+        http
+            .authorizeHttpRequests(auth -> auth
+                .requestMatchers("/login", "/register").permitAll()
+                .anyRequest().authenticated()
+            )
+            .formLogin()
+            .and()
+            .logout();
+
+        return http.build();
+    }
+}
+```
+
+---
+
+# 🔥 FIRST: BIG PICTURE (VERY IMPORTANT)
+
+---
+
+## 🔐 HOW SECURITY WORKS INTERNALLY
+
+```text
+Client Request
+     ↓
+Security Filter Chain
+     ↓
+Authentication Filter
+     ↓
+Authorization Check
+     ↓
+Controller
+```
+
+---
+
+👉 EVERYTHING passes through **filters first**, NOT controllers.
+
+---
+
+# 🔍 LINE-BY-LINE EXPLANATION
+
+---
+
+# 🔹 1. `@Configuration`
+
+---
+
+### Meaning:
+
+* Marks class as configuration class
+
+---
+
+### Internal:
+
+Spring will:
+
+* Scan this class
+* Register beans
+
+---
+
+---
+
+# 🔹 2. `@EnableWebSecurity`
+
+---
+
+### Meaning:
+
+👉 Enables Spring Security
+
+---
+
+### 🔥 INTERNAL WORKING
+
+It:
+
+* Imports security configuration
+* Registers filter chain
+* Activates authentication system
+
+---
+
+### 🧠 Interview Line:
+
+> "@EnableWebSecurity activates Spring Security’s filter-based architecture."
+
+---
+
+---
+
+# 🔹 3. `public class SecurityConfig`
+
+---
+
+👉 Custom class to override default security behavior
+
+---
+
+---
+
+# 🔹 4. `@Bean`
+
+```java
+@Bean
+public SecurityFilterChain securityFilterChain(HttpSecurity http)
+```
+
+---
+
+### Meaning:
+
+👉 Tells Spring:
+
+* Create this object
+* Manage it as a bean
+
+---
+
+### 🔥 IMPORTANT
+
+Spring Boot automatically looks for:
+👉 `SecurityFilterChain` bean
+
+---
+
+### 🧠 Interview Line:
+
+> "SecurityFilterChain defines how HTTP requests are secured."
+
+---
+
+---
+
+# 🔥 5. `HttpSecurity http`
+
+---
+
+### What is this?
+
+👉 Core class used to configure security
+
+---
+
+### It allows:
+
+* Request authorization
+* Login config
+* Logout config
+* CSRF config
+
+---
+
+---
+
+# 🔥 6. `.authorizeHttpRequests()`
+
+```java
+.authorizeHttpRequests(auth -> auth
+```
+
+---
+
+### Meaning:
+
+👉 Defines **authorization rules**
+
+---
+
+---
+
+## 🔍 Inside:
+
+```java
+.requestMatchers("/login", "/register").permitAll()
+```
+
+---
+
+### 🔍 Keywords:
+
+#### `requestMatchers()`
+
+* Matches URL patterns
+
+#### `permitAll()`
+
+* No authentication required
+
+---
+
+### Meaning:
+
+👉 Anyone can access:
+
+* `/login`
+* `/register`
+
+---
+
+---
+
+## 🔍 Next:
+
+```java
+.anyRequest().authenticated()
+```
+
+---
+
+### Meaning:
+
+👉 All other requests:
+
+* Require login
+
+---
+
+---
+
+### 🧠 Interview Answer:
+
+> "authorizeHttpRequests defines URL-based authorization rules."
+
+---
+
+---
+
+# 🔥 7. `.formLogin()`
+
+---
+
+### Meaning:
+
+👉 Enables default login form
+
+---
+
+### 🔥 INTERNAL WORKING
+
+Spring Security:
+
+* Provides login page automatically
+* Handles POST `/login`
+* Validates credentials
+
+---
+
+### Default behavior:
+
+* Username field: `username`
+* Password field: `password`
+
+---
+
+---
+
+# 🔥 8. `.logout()`
+
+---
+
+### Meaning:
+
+👉 Enables logout functionality
+
+---
+
+### Default:
+
+* URL: `/logout`
+* Invalidates session
+
+---
+
+---
+
+# 🔥 9. `.and()`
+
+---
+
+### Meaning:
+
+👉 Method chaining (older style)
+
+---
+
+### Internal:
+
+Returns parent config object
+
+---
+
+---
+
+# 🔥 10. `return http.build();`
+
+---
+
+### Meaning:
+
+👉 Builds the security configuration
+
+---
+
+### 🔥 INTERNAL WORKING
+
+Creates:
+👉 `SecurityFilterChain` object
+
+---
+
+---
+
+# 🔥 MOST IMPORTANT CONCEPT
+
+## 🔐 SECURITY FILTER CHAIN
+
+---
+
+### What is it?
+
+👉 A chain of filters applied to every request
+
+---
+
+### Example filters:
+
+1. UsernamePasswordAuthenticationFilter
+2. BasicAuthenticationFilter
+3. CSRF filter
+4. Session management filter
+
+---
+
+---
+
+## 🔥 FLOW
+
+```text
+Request
+ ↓
+Filter 1 (Authentication)
+ ↓
+Filter 2 (Authorization)
+ ↓
+Filter 3 (Session)
+ ↓
+Controller
+```
+
+---
+
+---
+
+# 🔥 AUTHENTICATION VS AUTHORIZATION
+
+---
+
+## 🔐 Authentication
+
+👉 Who are you?
+
+* Username/password
+* JWT
+* OAuth
+
+---
+
+## 🛡️ Authorization
+
+👉 What can you access?
+
+* Roles
+* Permissions
+
+---
+
+---
+
+# 🔥 INTERNAL LOGIN FLOW
+
+---
+
+```text
+User submits login form
+     ↓
+UsernamePasswordAuthenticationFilter
+     ↓
+AuthenticationManager
+     ↓
+UserDetailsService
+     ↓
+Database check
+     ↓
+Success / Failure
+```
+
+---
+
+---
+
+# 🔥 IMPORTANT CLASSES (INTERVIEW GOLD)
+
+---
+
+## 🔹 `UserDetailsService`
+
+👉 Loads user from DB
+
+---
+
+## 🔹 `UserDetails`
+
+👉 Represents user
+
+---
+
+## 🔹 `AuthenticationManager`
+
+👉 Validates credentials
+
+---
+
+---
+
+# 🔥 PASSWORD ENCODING
+
+---
+
+## Example:
+
+```java
+@Bean
+public PasswordEncoder passwordEncoder() {
+    return new BCryptPasswordEncoder();
+}
+```
+
+---
+
+### 🔍 Meaning:
+
+* Encrypt passwords
+* Prevent plain text storage
+
+---
+
+### 🧠 Interview Answer:
+
+> "BCryptPasswordEncoder hashes passwords using salting."
+
+---
+
+---
+
+# 🔥 CSRF (VERY IMPORTANT)
+
+---
+
+## What is CSRF?
+
+👉 Cross-Site Request Forgery
+
+---
+
+## Default:
+
+Spring Security enables it
+
+---
+
+## Disable (if API):
+
+```java
+http.csrf().disable();
+```
+
+---
+
+---
+
+# 🎯 INTERVIEW QUESTIONS
+
+---
+
+### Q1: What is SecurityFilterChain?
+
+👉 Chain of filters securing requests
+
+---
+
+### Q2: What is HttpSecurity?
+
+👉 Config class for security rules
+
+---
+
+### Q3: Difference between authentication & authorization?
+
+👉 Identity vs access control
+
+---
+
+### Q4: What is filter chain?
+
+👉 Sequential request processing mechanism
+
+---
+
+---
+
+# ⚠️ INTERVIEW TRAPS
+
+---
+
+❌ Thinking controller handles security
+✅ Filters handle security BEFORE controller
+
+---
+
+❌ Storing plain passwords
+✅ Always use BCrypt

@@ -1,0 +1,252 @@
+# 🎯 HOW WE WILL TRAIN YOU
+
+We’ll go step by step like real interviews:
+
+```text
+Level 1 → Basics (must be fast)
+Level 2 → Collections + Logic
+Level 3 → Streams + Java 8
+Level 4 → Multithreading basics
+Level 5 → SQL coding
+Level 6 → Backend coding (API logic)
+
+---
+
+# 🚀 RULES (IMPORTANT)
+
+* You **must write code yourself**
+* Don’t just read
+* Think like interviewer is watching
+
+---
+
+# 🟢 LEVEL 1: BASIC CODING (VERY IMPORTANT)
+
+Even 4-year devs fail here if rusty.
+
+---
+
+## 🔥 QUESTION 1 (WARM-UP)
+
+👉 Reverse a string
+
+---
+
+### ❓ Problem:
+
+```text
+Input: "shashank"
+Output: "knahsahs"
+```
+
+---
+
+## ⏱️ Time Limit: 2 minutes
+
+👉 Write Java code NOW (don’t scroll)
+
+---
+
+---
+
+## ✅ SOLUTION
+
+```java
+public class Main {
+    public static void main(String[] args) {
+        String str = "shashank";
+        String reversed = "";
+
+        for (int i = str.length() - 1; i >= 0; i--) {
+            reversed += str.charAt(i);
+        }
+
+        System.out.println(reversed);
+    }
+}
+```
+
+---
+
+## 🔥 OPTIMIZED (INTERVIEW LEVEL)
+
+```java
+String reversed = new StringBuilder(str).reverse().toString();
+```
+
+---
+
+## 💡 WHAT INTERVIEWER CHECKS
+
+* Loop knowledge
+* String handling
+* Optimization awareness
+
+---
+
+---
+
+# 🟢 QUESTION 2 (VERY COMMON)
+
+👉 Check if string is palindrome
+
+---
+
+### ❓ Example:
+
+```text
+madam → true
+hello → false
+```
+
+---
+
+## ⏱️ Time: 3 minutes
+
+---
+
+## ✅ SOLUTION
+
+```java
+public static boolean isPalindrome(String str) {
+    int left = 0;
+    int right = str.length() - 1;
+
+    while (left < right) {
+        if (str.charAt(left) != str.charAt(right)) {
+            return false;
+        }
+        left++;
+        right--;
+    }
+    return true;
+}
+```
+
+---
+
+## 💡 FOLLOW-UP
+
+👉 Ignore case?
+👉 Ignore spaces?
+
+---
+
+---
+
+# 🟢 QUESTION 3 (IMPORTANT)
+
+👉 Find duplicate characters in string
+
+---
+
+### ❓ Example:
+
+```text
+input: "programming"
+output: r g m
+```
+
+---
+
+## ✅ SOLUTION
+
+```java
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        String str = "programming";
+        Set<Character> set = new HashSet<>();
+
+        for (char c : str.toCharArray()) {
+            if (!set.add(c)) {
+                System.out.println(c);
+            }
+        }
+    }
+}
+```
+
+---
+
+---
+
+# 🟢 QUESTION 4 (ARRAY)
+
+👉 Find max element
+
+---
+
+```java
+int[] arr = {3, 7, 2, 9, 5};
+```
+
+---
+
+## ✅ SOLUTION
+
+```java
+int max = arr[0];
+
+for (int num : arr) {
+    if (num > max) {
+        max = num;
+    }
+}
+System.out.println(max);
+```
+
+---
+
+---
+
+# 🟢 QUESTION 5 (VERY IMPORTANT 🔥)
+
+👉 Two Sum Problem
+
+---
+
+### ❓ Problem:
+
+```text
+arr = [2,7,11,15], target = 9
+output = [0,1]
+```
+
+---
+
+## ✅ OPTIMAL SOLUTION (INTERVIEW LEVEL)
+
+```java
+import java.util.*;
+
+public class Main {
+    public static int[] twoSum(int[] nums, int target) {
+        Map<Integer, Integer> map = new HashMap<>();
+
+        for (int i = 0; i < nums.length; i++) {
+            int diff = target - nums[i];
+
+            if (map.containsKey(diff)) {
+                return new int[]{map.get(diff), i};
+            }
+
+            map.put(nums[i], i);
+        }
+
+        return new int[]{};
+    }
+}
+```
+
+---
+
+## 💡 IMPORTANT
+
+👉 This tests:
+
+* HashMap
+* Optimization (O(n))
+
+---

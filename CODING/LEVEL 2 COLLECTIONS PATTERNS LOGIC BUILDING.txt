@@ -1,0 +1,328 @@
+> 🚀 **LEVEL 2: COLLECTIONS + PATTERNS + LOGIC BUILDING**
+
+This is where interviewers check:
+👉 “Can you actually think and use Java properly?”
+
+---
+
+# 🎯 WHAT YOU WILL MASTER
+
+```text
+HashMap thinking
+Set usage
+Pattern recognition
+Optimization (O(n))
+```
+
+---
+
+# 🟢 QUESTION 1: ANAGRAM (VERY VERY COMMON 🔥)
+
+---
+
+## ❓ Problem:
+
+```text
+listen, silent → true
+hello, world → false
+```
+
+---
+
+## ⏱️ Time: 5 minutes
+
+👉 Try yourself first
+
+---
+
+## ✅ SOLUTION (OPTIMAL)
+
+```java
+import java.util.*;
+
+public class Main {
+    public static boolean isAnagram(String s1, String s2) {
+        if (s1.length() != s2.length()) return false;
+
+        int[] count = new int[26];
+
+        for (int i = 0; i < s1.length(); i++) {
+            count[s1.charAt(i) - 'a']++;
+            count[s2.charAt(i) - 'a']--;
+        }
+
+        for (int c : count) {
+            if (c != 0) return false;
+        }
+
+        return true;
+    }
+}
+```
+
+---
+
+## 💡 INTERVIEW EXPECTATION
+
+👉 O(n) solution
+👉 No sorting (sorting = weaker answer)
+
+---
+
+---
+
+# 🟢 QUESTION 2: FIRST NON-REPEATING CHARACTER
+
+---
+
+## ❓ Problem:
+
+```text
+input: "aabbcde"
+output: c
+```
+
+---
+
+## ✅ SOLUTION
+
+```java
+import java.util.*;
+
+public class Main {
+    public static char firstNonRepeating(String str) {
+        Map<Character, Integer> map = new LinkedHashMap<>();
+
+        for (char c : str.toCharArray()) {
+            map.put(c, map.getOrDefault(c, 0) + 1);
+        }
+
+        for (Map.Entry<Character, Integer> entry : map.entrySet()) {
+            if (entry.getValue() == 1) {
+                return entry.getKey();
+            }
+        }
+
+        return '_';
+    }
+}
+```
+
+---
+
+## 💡 WHY LinkedHashMap?
+
+👉 Maintains insertion order
+
+---
+
+---
+
+# 🟢 QUESTION 3: GROUP ANAGRAMS (VERY IMPORTANT 🔥)
+
+---
+
+## ❓ Problem:
+
+```text
+["eat","tea","tan","ate","nat","bat"]
+```
+
+---
+
+## Output:
+
+```text
+[["eat","tea","ate"],["tan","nat"],["bat"]]
+```
+
+---
+
+## ✅ SOLUTION
+
+```java
+import java.util.*;
+
+public class Main {
+    public static List<List<String>> groupAnagrams(String[] strs) {
+        Map<String, List<String>> map = new HashMap<>();
+
+        for (String str : strs) {
+            char[] arr = str.toCharArray();
+            Arrays.sort(arr);
+            String key = new String(arr);
+
+            map.putIfAbsent(key, new ArrayList<>());
+            map.get(key).add(str);
+        }
+
+        return new ArrayList<>(map.values());
+    }
+}
+```
+
+---
+
+## 💡 INTERVIEW TWIST
+
+👉 Ask:
+
+* Can you optimize without sorting? (Advanced)
+
+---
+
+---
+
+# 🟢 QUESTION 4: SORT OBJECTS (IMPORTANT FOR BACKEND)
+
+---
+
+## ❓ Problem:
+
+Sort employees by salary
+
+---
+
+## ✅ SOLUTION
+
+```java
+import java.util.*;
+
+class Employee {
+    String name;
+    int salary;
+
+    Employee(String name, int salary) {
+        this.name = name;
+        this.salary = salary;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        List<Employee> list = new ArrayList<>();
+
+        list.add(new Employee("A", 3000));
+        list.add(new Employee("B", 1000));
+
+        list.sort((e1, e2) -> e1.salary - e2.salary);
+
+        for (Employee e : list) {
+            System.out.println(e.name + " " + e.salary);
+        }
+    }
+}
+```
+
+---
+
+## 💡 INTERVIEW CHECK
+
+👉 Comparator
+👉 Lambda usage
+
+---
+
+---
+
+# 🟢 QUESTION 5: FREQUENCY COUNT (VERY IMPORTANT 🔥)
+
+---
+
+## ❓ Problem:
+
+```text
+input: "banana"
+output: b=1, a=3, n=2
+```
+
+---
+
+## ✅ SOLUTION
+
+```java
+Map<Character, Integer> map = new HashMap<>();
+
+for (char c : str.toCharArray()) {
+    map.put(c, map.getOrDefault(c, 0) + 1);
+}
+```
+
+---
+
+---
+
+# 🟢 QUESTION 6: LONGEST SUBSTRING WITHOUT REPEATING
+
+---
+
+## ❓ Problem:
+
+```text
+abcabcbb → 3 (abc)
+```
+
+---
+
+## ✅ OPTIMAL (SLIDING WINDOW)
+
+```java
+import java.util.*;
+
+public class Main {
+    public static int lengthOfLongestSubstring(String s) {
+        Set<Character> set = new HashSet<>();
+        int left = 0, max = 0;
+
+        for (int right = 0; right < s.length(); right++) {
+            while (set.contains(s.charAt(right))) {
+                set.remove(s.charAt(left));
+                left++;
+            }
+
+            set.add(s.charAt(right));
+            max = Math.max(max, right - left + 1);
+        }
+
+        return max;
+    }
+}
+```
+
+---
+
+## 💡 VERY IMPORTANT
+
+👉 This is **top interview problem**
+
+---
+
+---
+
+# 🚀 PATTERNS YOU MUST REMEMBER
+
+---
+
+## 🔥 1. HashMap Pattern
+
+👉 Frequency / lookup
+
+---
+
+## 🔥 2. Two Pointer
+
+👉 Palindrome / array
+
+---
+
+## 🔥 3. Sliding Window
+
+👉 Substring problems
+
+---
+
+## 🔥 4. Sorting + Comparator
+
+👉 Objects
+
+---

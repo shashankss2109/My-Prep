@@ -1,0 +1,408 @@
+# 🌐 LAYER 6: CONTROLLER LAYER (API — ENTRY POINT FOR USERS)
+
+---
+
+## 🧠 6.0 — WHY CONTROLLER LAYER EXISTS (START FROM ZERO)
+
+You built:
+
+* Model ✅ (data)
+* Repository ✅ (DB)
+* Service ✅ (logic)
+* MarketEngine ✅ (core processing)
+
+But…
+
+👉 How will **user interact with your system?**
+
+Through:
+
+* Browser
+* Postman
+* Frontend
+
+👉 They send **HTTP requests**
+
+So you need:
+
+> ✅ **Controller Layer = Entry point for HTTP requests**
+
+---
+
+# 🔥 CORE RESPONSIBILITY
+
+| Task            | Controller |
+| --------------- | ---------- |
+| Accept request  | ✅          |
+| Map URL         | ✅          |
+| Call service    | ✅          |
+| Return response | ✅          |
+
+---
+
+---
+
+# 📄 FILE: `TradeController.java`
+
+---
+
+## Typical Code
+
+```java id="hyu7zp"
+@RestController
+@RequestMapping("/trade")
+public class TradeController {
+
+    @Autowired
+    private TradeService tradeService;
+
+    @PostMapping
+    public String placeTrade(@RequestBody TradeOrder order) {
+        tradeService.placeOrder(order);
+        return "Trade Successful";
+    }
+}
+```
+
+---
+
+# 🔍 WORD-BY-WORD DEEP DIVE
+
+---
+
+## ✅ `@RestController`
+
+---
+
+### 👉 What?
+
+Combination of:
+
+```java id="o8tf0y"
+@Controller + @ResponseBody
+```
+
+---
+
+### 👉 Meaning:
+
+* Handles HTTP requests
+* Returns **JSON directly**
+
+---
+
+### 🔬 Internally:
+
+```text
+Request → Controller → Return Object → Convert to JSON
+```
+
+---
+
+### 🧠 Interview line:
+
+> “@RestController is used to create RESTful APIs and automatically converts Java objects into JSON responses.”
+
+---
+
+---
+
+## ✅ `@RequestMapping("/trade")`
+
+---
+
+### 👉 What?
+
+Base URL mapping
+
+---
+
+### 👉 Meaning:
+
+All APIs start with:
+
+```text
+/trade
+```
+
+---
+
+---
+
+## ✅ `@Autowired`
+
+---
+
+Already covered — injects `TradeService`
+
+---
+
+---
+
+## ✅ `@PostMapping`
+
+---
+
+### 👉 What?
+
+Handles HTTP POST request
+
+---
+
+### 👉 Why POST?
+
+Because:
+
+* We are **creating a trade**
+
+---
+
+### 🧠 HTTP METHODS (IMPORTANT)
+
+| Method | Purpose    |
+| ------ | ---------- |
+| GET    | Fetch data |
+| POST   | Create     |
+| PUT    | Update     |
+| DELETE | Remove     |
+
+---
+
+---
+
+## ✅ `@RequestBody`
+
+---
+
+### 👉 What?
+
+Converts JSON → Java Object
+
+---
+
+---
+
+## 🔬 Example:
+
+### Incoming JSON:
+
+```json id="6vht91"
+{
+  "type": "BUY",
+  "quantity": 10,
+  "price": 100
+}
+```
+
+---
+
+### Converted to:
+
+```java id="bn3w2d"
+TradeOrder order
+```
+
+---
+
+---
+
+## 🔥 INTERNAL FLOW (VERY IMPORTANT)
+
+---
+
+```text
+1. HTTP request comes
+2. DispatcherServlet receives
+3. Finds matching controller
+4. Converts JSON → object
+5. Calls method
+6. Returns response
+```
+
+---
+
+---
+
+# 🧠 DISPATCHER SERVLET (CORE OF SPRING MVC)
+
+---
+
+## 👉 What?
+
+Front Controller of Spring
+
+---
+
+## Flow:
+
+```text
+Client → DispatcherServlet → Controller → Service → Response
+```
+
+---
+
+---
+
+## 🔥 INTERVIEW LINE
+
+> “DispatcherServlet acts as the central front controller that routes incoming HTTP requests to appropriate handlers.”
+
+---
+
+---
+
+# 📄 FILE: `AuthController.java`
+
+---
+
+## Purpose:
+
+Handles:
+
+* Register
+* Login
+
+---
+
+## Example:
+
+```java id="rd1m6f"
+@PostMapping("/register")
+public String register(@RequestBody User user) {
+    userRepo.save(user);
+    return "User Registered";
+}
+```
+
+---
+
+---
+
+# 🔥 6.1 — REQUEST FLOW (END-TO-END)
+
+---
+
+## When user places trade:
+
+```text
+POST /trade
+```
+
+---
+
+## Flow:
+
+```text
+1. Client sends request
+2. DispatcherServlet receives
+3. Finds TradeController
+4. Calls placeTrade()
+5. Service executes logic
+6. MarketEngine matches
+7. Response returned
+```
+
+---
+
+---
+
+# 🔥 6.2 — RESPONSE HANDLING
+
+---
+
+## Example:
+
+```java
+return "Trade Successful";
+```
+
+---
+
+## OR returning object:
+
+```java
+return order;
+```
+
+---
+
+👉 Automatically converted to JSON
+
+---
+
+---
+
+# 🔥 6.3 — PATH VARIABLES (ADVANCED)
+
+---
+
+```java id="zv1nsl"
+@GetMapping("/{id}")
+public User getUser(@PathVariable Long id)
+```
+
+---
+
+---
+
+# 🔥 6.4 — QUERY PARAMS
+
+---
+
+```java id="xq6v7d"
+@GetMapping("/search")
+public User find(@RequestParam String name)
+```
+
+---
+
+---
+
+# 🔥 6.5 — CONTROLLER BEST PRACTICE
+
+---
+
+👉 Controller should be:
+
+* Thin (no logic)
+* Only call service
+
+---
+
+❌ BAD:
+
+```java id="uy15vy"
+// logic inside controller ❌
+```
+
+---
+
+✅ GOOD:
+
+```java id="g6h0dd"
+service.doWork();
+```
+
+---
+
+---
+
+# 🔥 6.6 — EXCEPTION HANDLING
+
+---
+
+## Example:
+
+```java id="hh9tnk"
+@ExceptionHandler(Exception.class)
+```
+
+---
+
+---
+
+# 🧠 FINAL CONTROLLER LAYER ANSWER
+
+---
+
+> “The controller layer handles HTTP requests using Spring MVC annotations like @RestController and @RequestMapping. It acts as the entry point of the application, delegating requests to the service layer and returning responses in JSON format. Internally, the DispatcherServlet routes requests to appropriate controller methods.”

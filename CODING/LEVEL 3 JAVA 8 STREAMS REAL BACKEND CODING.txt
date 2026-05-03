@@ -1,0 +1,351 @@
+> 🚀 **LEVEL 3: JAVA 8 STREAMS + REAL BACKEND CODING**
+
+This is where interviewers check:
+👉 “Can you write clean, modern Java like production code?”
+
+---
+
+# 🎯 WHAT YOU WILL MASTER
+
+```text
+Streams
+Lambda
+Grouping
+Filtering
+Mapping
+Real backend transformations
+```
+
+---
+
+--------UPPERCASE STREAM-----
+
+import java.util.Arrays;
+import java.util.List;
+
+public class Main {
+    public static void main(String[] args) {
+
+        List<String> colors = Arrays.asList("RED", "grEEn", "white", "Orange", "pink");
+
+        List<String> upper = colors.stream()
+                                  .map(String::toUpperCase)
+                                  .toList();
+
+        System.out.println(upper);
+    }
+}
+
+
+# 🟢 QUESTION 1: FILTER + MAP (VERY COMMON)
+
+---
+
+## ❓ Problem:
+
+👉 From list of employees, get names with salary > 3000
+
+---
+
+## ✅ SOLUTION
+
+```java
+import java.util.*;
+import java.util.stream.*;
+
+class Employee {
+    String name;
+    int salary;
+
+    Employee(String name, int salary) {
+        this.name = name;
+        this.salary = salary;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        List<Employee> list = Arrays.asList(
+            new Employee("A", 2000),
+            new Employee("B", 4000)
+        );
+
+        List<String> result = list.stream()
+            .filter(e -> e.salary > 3000)
+            .map(e -> e.name)
+            .collect(Collectors.toList());
+
+        System.out.println(result);
+    }
+}
+```
+
+---
+
+## 💡 INTERVIEW CHECK
+
+👉 filter + map understanding
+👉 Clean coding
+
+---
+
+---
+
+# 🟢 QUESTION 2: GROUP BY (VERY IMPORTANT 🔥)
+
+---
+
+## ❓ Problem:
+
+👉 Group employees by salary
+
+---
+
+## ✅ SOLUTION
+
+```java
+Map<Integer, List<Employee>> map =
+    list.stream()
+        .collect(Collectors.groupingBy(e -> e.salary));
+```
+
+---
+
+---
+
+## 💡 FOLLOW-UP
+
+👉 Count employees per group?
+
+```java
+Map<Integer, Long> countMap =
+    list.stream()
+        .collect(Collectors.groupingBy(
+            e -> e.salary,
+            Collectors.counting()
+        ));
+```
+
+---
+
+---
+
+# 🟢 QUESTION 3: FIND MAX SALARY
+
+---
+
+## ✅ SOLUTION
+
+```java
+Optional<Employee> max =
+    list.stream()
+        .max(Comparator.comparing(e -> e.salary));
+```
+
+---
+
+---
+
+# 🟢 QUESTION 4: REMOVE DUPLICATES
+
+---
+
+## ❓ Problem:
+
+```text
+[1,2,2,3,4,4]
+```
+
+---
+
+## ✅ SOLUTION
+
+```java
+List<Integer> unique =
+    list.stream()
+        .distinct()
+        .collect(Collectors.toList());
+```
+
+---
+
+---
+
+# 🟢 QUESTION 5: COUNT FREQUENCY (ADVANCED 🔥)
+
+---
+
+## ❓ Problem:
+
+```text
+"banana"
+```
+
+---
+
+## ✅ SOLUTION
+
+```java
+Map<Character, Long> map =
+    str.chars()
+       .mapToObj(c -> (char) c)
+       .collect(Collectors.groupingBy(
+           c -> c,
+           Collectors.counting()
+       ));
+```
+
+---
+
+---
+
+# 🟢 QUESTION 6: SORT BY MULTIPLE FIELDS
+
+---
+
+## ❓ Problem:
+
+👉 Sort by salary, then name
+
+---
+
+## ✅ SOLUTION
+
+```java
+list.stream()
+    .sorted(
+        Comparator.comparing((Employee e) -> e.salary)
+                  .thenComparing(e -> e.name)
+    )
+    .collect(Collectors.toList());
+```
+
+---
+
+---
+
+# 🟢 QUESTION 7: REAL BACKEND SCENARIO 🔥
+
+---
+
+## ❓ Problem:
+
+👉 From transactions:
+
+* Filter SUCCESS
+* Group by userId
+* Count per user
+
+---
+
+## ✅ SOLUTION
+
+```java
+Map<String, Long> result =
+    transactions.stream()
+        .filter(t -> t.status.equals("SUCCESS"))
+        .collect(Collectors.groupingBy(
+            t -> t.userId,
+            Collectors.counting()
+        ));
+```
+
+---
+
+---
+
+# 🟢 QUESTION 8: CONVERT LIST TO MAP
+
+---
+
+## ❓ Problem:
+
+👉 Employee list → Map<id, employee>
+
+---
+
+## ✅ SOLUTION
+
+```java
+Map<Integer, Employee> map =
+    list.stream()
+        .collect(Collectors.toMap(
+            e -> e.id,
+            e -> e
+        ));
+```
+
+---
+
+---
+
+# 🟢 QUESTION 9: FLATTEN LIST (IMPORTANT)
+
+---
+
+## ❓ Problem:
+
+```text
+[[1,2],[3,4]] → [1,2,3,4]
+```
+
+---
+
+## ✅ SOLUTION
+
+```java
+list.stream()
+    .flatMap(List::stream)
+    .collect(Collectors.toList());
+```
+
+---
+
+---
+
+# 🧠 REAL INTERVIEW EXPECTATION
+
+---
+
+👉 They will give problem like:
+
+> “You have list of transactions, write stream to…”
+
+* filter
+* group
+* aggregate
+
+---
+
+👉 You must:
+
+* Think fast
+* Write clean
+* Avoid loops
+
+---
+
+---
+
+# 🚀 COMMON MISTAKES
+
+---
+
+❌ Using loops instead of streams
+❌ Not knowing grouping
+❌ Not handling Optional
+
+---
+
+---
+
+# 🚀 INTERVIEW QUESTION
+
+---
+
+## 🔥 Q: Difference map vs flatMap?
+
+👉 map → one-to-one
+👉 flatMap → one-to-many
+
+---

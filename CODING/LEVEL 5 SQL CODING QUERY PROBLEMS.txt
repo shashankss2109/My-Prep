@@ -1,0 +1,337 @@
+Perfect — now we move to **LEVEL 5: SQL CODING (REAL INTERVIEW LEVEL 🔥)**
+
+This round is **very important for BFSI roles**
+👉 Many candidates fail here even after good Java knowledge
+
+---
+
+# 🎯 WHAT YOU WILL MASTER
+
+```text
+Joins
+Group By
+Subqueries
+Window functions
+Real business queries
+```
+
+---
+
+# 🟢 QUESTION 1: SECOND HIGHEST SALARY (VERY COMMON 🔥)
+
+---
+
+## ❓ Table:
+
+```text
+Employee(id, name, salary)
+```
+
+---
+
+## ❓ Problem:
+
+Find 2nd highest salary
+
+---
+
+## ✅ SOLUTION 1 (BEST)
+
+```sql
+SELECT MAX(salary)
+FROM Employee
+WHERE salary < (SELECT MAX(salary) FROM Employee);
+```
+
+---
+
+## ✅ SOLUTION 2 (INTERVIEW ADVANCED)
+
+```sql
+SELECT salary
+FROM (
+    SELECT salary, DENSE_RANK() OVER (ORDER BY salary DESC) rnk
+    FROM Employee
+) t
+WHERE rnk = 2;
+```
+
+---
+
+## 💡 INTERVIEW POINT
+
+👉 Window function = strong candidate
+
+---
+
+---
+
+# 🟢 QUESTION 2: FIND DUPLICATES
+
+---
+
+## ❓ Problem:
+
+```text
+Find duplicate emails
+```
+
+---
+
+## ✅ SOLUTION
+
+```sql
+SELECT email, COUNT(*)
+FROM users
+GROUP BY email
+HAVING COUNT(*) > 1;
+```
+
+---
+
+---
+
+# 🟢 QUESTION 3: JOIN (VERY IMPORTANT 🔥)
+
+---
+
+## ❓ Tables:
+
+```text
+Orders(order_id, user_id)
+Users(user_id, name)
+```
+
+---
+
+## ❓ Problem:
+
+Get user name with order
+
+---
+
+## ✅ SOLUTION
+
+```sql
+SELECT u.name, o.order_id
+FROM Users u
+JOIN Orders o
+ON u.user_id = o.user_id;
+```
+
+---
+
+---
+
+# 🟢 QUESTION 4: LEFT JOIN (IMPORTANT)
+
+---
+
+## ❓ Problem:
+
+Get all users even if no orders
+
+---
+
+## ✅ SOLUTION
+
+```sql
+SELECT u.name, o.order_id
+FROM Users u
+LEFT JOIN Orders o
+ON u.user_id = o.user_id;
+```
+
+---
+
+---
+
+# 🟢 QUESTION 5: GROUP BY (REAL USE)
+
+---
+
+## ❓ Problem:
+
+Count transactions per user
+
+---
+
+## ✅ SOLUTION
+
+```sql
+SELECT user_id, COUNT(*) as total
+FROM transactions
+GROUP BY user_id;
+```
+
+---
+
+---
+
+# 🟢 QUESTION 6: TOP N RECORDS
+
+---
+
+## ❓ Problem:
+
+Top 3 highest salary
+
+---
+
+## ✅ SOLUTION
+
+```sql
+SELECT *
+FROM Employee
+ORDER BY salary DESC
+LIMIT 3;
+```
+
+---
+
+---
+
+# 🟢 QUESTION 7: WINDOW FUNCTION (VERY IMPORTANT 🔥)
+
+---
+
+## ❓ Problem:
+
+Rank employees by salary
+
+---
+
+## ✅ SOLUTION
+
+```sql
+SELECT name, salary,
+       RANK() OVER (ORDER BY salary DESC) as rnk
+FROM Employee;
+```
+
+---
+
+---
+
+# 🟢 QUESTION 8: RUNNING TOTAL (ADVANCED 🔥)
+
+---
+
+## ❓ Problem:
+
+Calculate cumulative salary
+
+---
+
+## ✅ SOLUTION
+
+```sql
+SELECT name, salary,
+       SUM(salary) OVER (ORDER BY id) as running_total
+FROM Employee;
+```
+
+---
+
+---
+
+# 🟢 QUESTION 9: REAL BFSI SCENARIO 🔥
+
+---
+
+## ❓ Problem:
+
+Find failed transactions per day
+
+---
+
+## ✅ SOLUTION
+
+```sql
+SELECT date, COUNT(*) as failed_count
+FROM transactions
+WHERE status = 'FAILED'
+GROUP BY date;
+```
+
+---
+
+---
+
+# 🟢 QUESTION 10: SUBQUERY (IMPORTANT)
+
+---
+
+## ❓ Problem:
+
+Employees earning more than average
+
+---
+
+## ✅ SOLUTION
+
+```sql
+SELECT *
+FROM Employee
+WHERE salary > (SELECT AVG(salary) FROM Employee);
+```
+
+---
+
+---
+
+# 🧠 INTERVIEW PATTERNS
+
+---
+
+## 🔥 MUST KNOW:
+
+| Pattern  | Use            |
+| -------- | -------------- |
+| GROUP BY | Aggregation    |
+| JOIN     | Combine tables |
+| SUBQUERY | Nested logic   |
+| WINDOW   | Ranking        |
+
+---
+
+---
+
+# 🚀 COMMON MISTAKES
+
+---
+
+❌ Wrong joins
+❌ Forget GROUP BY
+❌ Not using indexes
+
+---
+
+---
+
+# 🚀 INTERVIEW QUESTIONS
+
+---
+
+## 🔥 Q1: Difference INNER vs LEFT JOIN?
+
+👉 INNER → matching only
+👉 LEFT → all from left
+
+---
+
+---
+
+## 🔥 Q2: What is index?
+
+👉 Speeds up query
+
+---
+
+---
+
+## 🔥 Q3: What is window function?
+
+👉 Perform calculation across rows
+
+---
